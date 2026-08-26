@@ -1,0 +1,286 @@
+<!-- ── HERO ── -->
+<section class="relative overflow-hidden bg-secondary min-h-[88vh] flex items-center">
+  <div class="absolute top-0 right-0 w-96 h-96 bg-accent rounded-bl-[120px] opacity-30"></div>
+  <div class="absolute bottom-0 left-0 w-64 h-64 bg-primary rounded-tr-[80px] opacity-20"></div>
+  <div class="absolute top-1/3 right-1/4 w-20 h-20 bg-sky rounded-full opacity-40"></div>
+  <div class="absolute bottom-1/4 right-16 w-12 h-12 bg-accent rotate-45 opacity-60"></div>
+
+  <div class="relative max-w-container-max mx-auto px-5 py-24 grid lg:grid-cols-2 gap-12 items-center">
+    <div>
+      <div class="inline-flex items-center gap-2 bg-accent text-navy text-xs font-bold px-4 py-2 rounded-full mb-6">
+        <span class="material-symbols-outlined text-sm">verified_user</span>Terdaftar &amp; Diawasi OJK
+      </div>
+      <h1 class="font-display text-5xl lg:text-6xl font-black text-white leading-[1.05] mb-6">
+        Perjalanan<span class="text-accent"> Aman,</span><br />Hati pun<span class="text-accent"> Tenang</span>
+      </h1>
+      <p class="text-white/80 text-lg leading-relaxed mb-8 max-w-lg">
+        Lindungi setiap perjalanan Anda dengan asuransi perjalanan terpercaya dari Panin
+        Dai-ichi Life. Berlaku di 150+ negara, proses klaim mudah, manfaat komprehensif.
+      </p>
+      <div class="flex flex-wrap gap-4 mb-10">
+        <a routerLink="/produk"
+          class="flex items-center gap-2 bg-primary text-white font-bold px-7 py-4 rounded-2xl hover:bg-primary-hover transition-all hover:scale-105 shadow-xl">
+          Pilih Paket <span class="material-symbols-outlined">arrow_forward</span>
+        </a>
+        <a routerLink="/produk"
+          class="flex items-center gap-2 bg-white/15 text-white font-semibold px-7 py-4 rounded-2xl hover:bg-white/25 transition-all border border-white/30">Lihat
+          Detail Produk</a>
+      </div>
+      <div class="grid grid-cols-3 gap-4">
+        @for (s of heroStats; track s.label) {
+        <div class="bg-white/10 rounded-2xl p-4 border border-white/15">
+          <p class="font-display text-2xl font-black text-accent">{{ s.val }}</p>
+          <p class="text-xs text-white/70 mt-1">{{ s.label }}</p>
+        </div>
+        }
+      </div>
+    </div>
+
+    <div class="relative flex justify-center lg:justify-end">
+      <div class="relative z-10 bg-white rounded-3xl shadow-2xl p-8 max-w-sm w-full">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 bg-secondary rounded-xl flex items-center justify-center">
+            <span class="material-symbols-outlined text-white">flight</span>
+          </div>
+          <div>
+            <p class="text-xs text-muted-foreground">Hitung Premi</p>
+            <p class="font-bold text-foreground">Proteksi Perjalanan</p>
+          </div>
+        </div>
+
+        <form class="space-y-4 mb-6" [formGroup]="premiForm" (ngSubmit)="submitPremiForm()">
+          <div>
+            <label class="text-xs font-semibold text-muted-foreground block mb-1.5" for="destination">Tujuan
+              Perjalanan</label>
+            <select id="destination" formControlName="destination"
+              class="w-full border border-border rounded-xl px-4 py-3 text-sm text-foreground bg-input-background focus:outline-none focus:ring-2 focus:ring-secondary">
+              <option value="" disabled>Pilih negara tujuan...</option>
+              <option value="asia">Asia (Singapura, Malaysia, dll)</option>
+              <option value="australia">Australia &amp; Selandia Baru</option>
+              <option value="eropa-amerika">Eropa &amp; Amerika</option>
+              <option value="seluruh-dunia">Seluruh Dunia</option>
+              <option value="domestik">Dalam Negeri</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs font-semibold text-muted-foreground block mb-1.5" for="departDate">Tanggal
+                Pergi</label>
+              <input id="departDate" formControlName="departDate" type="date"
+                class="w-full border border-border rounded-xl px-3 py-3 text-sm text-foreground bg-input-background focus:outline-none focus:ring-2 focus:ring-secondary" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-muted-foreground block mb-1.5" for="returnDate">Tanggal
+                Pulang</label>
+              <input id="returnDate" formControlName="returnDate" type="date"
+                class="w-full border border-border rounded-xl px-3 py-3 text-sm text-foreground bg-input-background focus:outline-none focus:ring-2 focus:ring-secondary" />
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-muted-foreground block mb-1.5" for="participants">Jumlah
+              Peserta</label>
+            <select id="participants" formControlName="participants"
+              class="w-full border border-border rounded-xl px-4 py-3 text-sm text-foreground bg-input-background focus:outline-none focus:ring-2 focus:ring-secondary">
+              <option>1 Orang (Individu)</option>
+              <option>2 Orang</option>
+              <option>Keluarga (Maks 6 Orang)</option>
+              <option>Grup (7+ Orang)</option>
+            </select>
+          </div>
+          <button type="submit"
+            class="w-full bg-primary text-white font-bold py-4 rounded-2xl hover:bg-primary-hover transition-all hover:scale-105 shadow-lg">
+            Hitung Premi Sekarang
+          </button>
+        </form>
+        <p class="text-center text-xs text-muted-foreground">Gratis &amp; tanpa perlu daftar akun</p>
+      </div>
+      <div
+        class="absolute -top-6 -right-4 bg-accent text-navy font-black text-sm px-4 py-3 rounded-2xl shadow-lg rotate-3 z-20">
+        <p>Mulai dari</p>
+        <p class="font-display text-xl">Rp 29.000</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRODUK CARDS ── -->
+<section class="py-24 bg-background">
+  <div class="max-w-container-max mx-auto px-5">
+    <div class="text-center mb-14">
+      <span class="inline-block bg-accent text-navy text-xs font-bold px-4 py-1.5 rounded-full mb-4">PRODUK KAMI</span>
+      <h2 class="font-display text-4xl lg:text-5xl font-black text-foreground leading-tight">
+        Pilih Proteksi<span class="text-primary"> Perjalanan</span><br />Yang Tepat Untuk Anda
+      </h2>
+      <p class="text-muted-foreground mt-4 max-w-xl mx-auto">
+        Empat pilihan paket asuransi perjalanan dirancang untuk memenuhi setiap kebutuhan.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      @for (p of products; track p.slug) {
+      <div
+        class="rounded-3xl overflow-hidden flex flex-col shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 relative"
+        [style.background-color]="p.color">
+        <div class="absolute top-5 right-5 z-10">
+          <span class="text-xs font-bold px-3 py-1 rounded-full"
+            [ngClass]="p.textLight ? 'bg-white text-navy' : 'bg-navy text-white'">{{ p.badge }}</span>
+        </div>
+        <div class="px-7 pt-8 pb-5">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-3"
+            [ngClass]="p.textLight ? 'bg-white/20' : 'bg-black/10'">
+            <span class="material-symbols-outlined text-3xl" [ngClass]="p.textLight ? 'text-white' : 'text-navy'">{{
+              p.emoji }}</span>
+          </div>
+          <p class="text-sm font-semibold uppercase tracking-widest mb-1"
+            [ngClass]="p.textLight ? 'text-white/80' : 'text-navy/70'">{{ p.name }}</p>
+          <h3 class="font-display text-3xl font-black leading-tight"
+            [ngClass]="p.textLight ? 'text-white' : 'text-navy'">
+            {{ p.variant }}
+          </h3>
+          <p class="text-sm mt-2" [ngClass]="p.textLight ? 'text-white/80' : 'text-navy/70'">{{ p.tagline }}</p>
+        </div>
+        <div class="mx-7 mb-5 px-5 py-4 rounded-2xl" [ngClass]="p.textLight ? 'bg-white/20' : 'bg-black/10'">
+          <p class="text-xs mb-0.5" [ngClass]="p.textLight ? 'text-white/80' : 'text-navy/70'">Harga mulai dari</p>
+          <p class="font-display text-3xl font-black" [ngClass]="p.textLight ? 'text-white' : 'text-navy'">{{ p.price }}
+          </p>
+          <p class="text-xs" [ngClass]="p.textLight ? 'text-white/80' : 'text-navy/70'">{{ p.period }}</p>
+          <p class="text-xs font-semibold mt-1" [ngClass]="p.textLight ? 'text-white' : 'text-navy'">{{ p.highlight }}
+          </p>
+        </div>
+        <div class="px-7 pb-6 flex-1">
+          <ul class="space-y-2">
+            @for (f of p.features; track f) {
+            <li class="flex items-start gap-2">
+              <span class="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full flex items-center justify-center"
+                [ngClass]="p.textLight ? 'bg-white' : 'bg-navy'">
+                <span class="material-symbols-outlined text-[10px]"
+                  [ngClass]="p.textLight ? 'text-secondary' : 'text-white'">check</span>
+              </span>
+              <span class="text-sm leading-snug" [ngClass]="p.textLight ? 'text-white' : 'text-navy'">{{ f }}</span>
+            </li>
+            }
+          </ul>
+        </div>
+        <div class="px-7 pb-7 space-y-2">
+          <button (click)="goToDetail(p.slug)"
+            class="w-full py-3.5 rounded-2xl font-bold text-sm transition-all duration-200 hover:scale-105 active:scale-95 shadow-md flex items-center justify-center gap-2"
+            [ngClass]="p.textLight ? 'bg-white text-navy' : 'bg-navy text-white'">
+            Detail Selengkapnya <span class="material-symbols-outlined text-base">chevron_right</span>
+          </button>
+          <button class="w-full py-3 rounded-2xl font-bold text-sm border-2 transition-all duration-200" [ngClass]="
+                p.textLight
+                  ? 'border-white/50 text-white hover:bg-white/10'
+                  : 'border-navy/30 text-navy hover:bg-black/5'
+              ">
+            Beli Sekarang
+          </button>
+        </div>
+      </div>
+      }
+    </div>
+
+    <div class="mt-10 flex flex-wrap justify-center gap-4">
+      @for (t of ['Tanpa biaya tersembunyi', 'Polis digital langsung aktif', 'Bisa dibeli H-0 sebelum berangkat']; track
+      t) {
+      <div class="flex items-center gap-2 text-sm text-muted-foreground">
+        <span class="material-symbols-outlined text-secondary text-base">check</span>{{ t }}
+      </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ── MANFAAT / BENEFITS ── -->
+<section class="py-24 bg-navy relative overflow-hidden">
+  <div class="absolute top-0 left-0 w-40 h-40 bg-primary opacity-10 rounded-br-full"></div>
+  <div class="absolute bottom-0 right-0 w-56 h-56 bg-secondary opacity-10 rounded-tl-full"></div>
+  <div class="relative max-w-container-max mx-auto px-5">
+    <div class="text-center mb-14">
+      <span class="inline-block bg-accent text-navy text-xs font-bold px-4 py-1.5 rounded-full mb-4">KEUNGGULAN
+        KAMI</span>
+      <h2 class="font-display text-4xl lg:text-5xl font-black text-white leading-tight">
+        Mengapa Memilih<span class="text-accent"> Panin Dai-ichi Life?</span>
+      </h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      @for (b of benefits; track b.title) {
+      <div
+        class="bg-white/5 border border-white/10 rounded-3xl p-7 hover:bg-white/10 hover:-translate-y-1 transition-all duration-300">
+        <div class="w-14 h-14 bg-accent rounded-2xl flex items-center justify-center text-navy mb-5">
+          <span class="material-symbols-outlined text-3xl">{{ b.icon }}</span>
+        </div>
+        <h3 class="text-white font-bold text-lg mb-2">{{ b.title }}</h3>
+        <p class="text-white/60 text-sm leading-relaxed">{{ b.desc }}</p>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ── CARA BELI ── -->
+<section class="py-24 bg-background">
+  <div class="max-w-container-max mx-auto px-5">
+    <div class="text-center mb-14">
+      <span class="inline-block bg-accent text-navy text-xs font-bold px-4 py-1.5 rounded-full mb-4">CARA BELI</span>
+      <h2 class="font-display text-4xl lg:text-5xl font-black text-foreground">
+        Mudah &amp; Cepat dalam<span class="text-secondary"> 4 Langkah</span>
+      </h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+      <div
+        class="hidden lg:block absolute top-16 left-[12.5%] right-[12.5%] h-0.5 bg-gradient-to-r from-sky via-accent via-primary to-secondary opacity-30 z-0">
+      </div>
+      @for (s of steps; track s.num) {
+      <div class="relative z-10 text-center">
+        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg" [ngClass]="s.color">
+          <span class="font-display text-white text-xl font-black">{{ s.num }}</span>
+        </div>
+        <h3 class="font-bold text-foreground text-lg mb-2">{{ s.title }}</h3>
+        <p class="text-muted-foreground text-sm leading-relaxed">{{ s.desc }}</p>
+      </div>
+      }
+    </div>
+    <div class="text-center mt-12">
+      <a routerLink="/produk"
+        class="inline-flex items-center gap-2 bg-primary text-white font-bold px-8 py-4 rounded-2xl hover:bg-primary-hover transition-all hover:scale-105 shadow-xl">
+        Mulai Beli Sekarang <span class="material-symbols-outlined">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONI ── -->
+<section class="py-24 bg-muted">
+  <div class="max-w-container-max mx-auto px-5">
+    <div class="text-center mb-14">
+      <span class="inline-block bg-accent text-navy text-xs font-bold px-4 py-1.5 rounded-full mb-4">TESTIMONI</span>
+      <h2 class="font-display text-4xl lg:text-5xl font-black text-foreground">
+        Kata Mereka yang<span class="text-primary"> Sudah Percaya</span>
+      </h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      @for (t of testimonials; track t.name) {
+      <div class="bg-card rounded-3xl p-7 shadow-sm border border-border hover:shadow-lg transition-shadow">
+        <div class="flex gap-1 mb-4">
+          @for (s of [1,2,3,4,5]; track s) {
+          <span class="material-symbols-outlined text-accent text-base"
+            style="font-variation-settings: 'FILL' 1;">star</span>
+          }
+        </div>
+        <p class="text-foreground/80 text-sm leading-relaxed mb-6">&ldquo;{{ t.text }}&rdquo;</p>
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0"
+            [ngClass]="t.color">
+            {{ t.avatar }}
+          </div>
+          <div>
+            <p class="font-bold text-foreground text-sm">{{ t.name }}</p>
+            <p class="text-xs text-muted-foreground">{{ t.loc }} · Proteksi {{ t.product }}</p>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</section>

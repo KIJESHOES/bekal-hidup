@@ -1,0 +1,248 @@
+<!-- Hero -->
+<section class="bg-secondary py-16 relative overflow-hidden">
+  <div class="absolute top-0 right-0 w-72 h-72 bg-accent rounded-bl-[100px] opacity-20"></div>
+  <div class="relative max-w-container-max mx-auto px-5 text-center">
+    <span class="inline-block bg-accent text-navy text-xs font-bold px-4 py-1.5 rounded-full mb-4">PRODUK KAMI</span>
+    <h1 class="font-display text-4xl lg:text-5xl font-black text-white leading-tight">
+      Pilih Proteksi Perjalanan<span class="text-accent"> yang Tepat</span>
+    </h1>
+    <p class="text-white/80 mt-4 max-w-xl mx-auto">
+      Empat pilihan paket asuransi perjalanan Panin Dai-ichi Life, dirancang untuk memenuhi
+      setiap kebutuhan perjalanan Anda.
+    </p>
+  </div>
+</section>
+
+<!-- Tab selector -->
+<section class="py-16 bg-muted">
+  <div class="max-w-container-max mx-auto px-5">
+    <div class="text-center mb-10">
+      <span class="inline-block bg-accent text-navy text-xs font-bold px-4 py-1.5 rounded-full mb-4">DETAIL PRODUK</span>
+      <h2 class="font-display text-4xl lg:text-5xl font-black text-foreground">
+        Kenali Produk Kami<span class="text-secondary"> Lebih Dalam</span>
+      </h2>
+    </div>
+
+    <div class="flex flex-wrap gap-3 justify-center mb-10">
+      @for (p of products; track p.slug) {
+        <button
+          (click)="select(p)"
+          class="flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-sm transition-all duration-200"
+          [ngClass]="
+            active().slug === p.slug
+              ? 'shadow-lg scale-105'
+              : 'bg-card border border-border text-muted-foreground hover:border-secondary'
+          "
+          [style.background-color]="active().slug === p.slug ? p.color : null"
+          [style.color]="active().slug === p.slug ? (p.slug === 'sehat' ? '#0d1a2e' : '#fff') : null"
+        >
+          <span class="material-symbols-outlined text-lg">{{ p.emoji }}</span> Proteksi {{ p.variant }}
+        </button>
+      }
+    </div>
+
+    <!-- Detail panel -->
+    <div class="grid lg:grid-cols-5 gap-6">
+      <!-- Left: overview -->
+      <div class="lg:col-span-2 space-y-5">
+        <div class="bg-card rounded-3xl p-7 border border-border shadow-sm">
+          <div
+            class="w-12 h-12 rounded-2xl mb-4 flex items-center justify-center"
+            [style.background-color]="active().color + '22'"
+          >
+            <span class="material-symbols-outlined text-2xl" [style.color]="active().color">{{ active().emoji }}</span>
+          </div>
+          <h3 class="font-display text-2xl font-black text-foreground mb-1">
+            Proteksi Perjalanan <span [style.color]="active().color">{{ active().variant }}</span>
+          </h3>
+          <p class="text-muted-foreground text-sm leading-relaxed mb-5">{{ active().description }}</p>
+
+          <div class="space-y-3 mb-5">
+            <div class="flex items-center gap-3 text-sm">
+              <span class="material-symbols-outlined text-muted-foreground text-base flex-shrink-0">group</span>
+              <span class="text-muted-foreground">Untuk:</span>
+              <span class="font-semibold text-foreground">{{ active().targetUser }}</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <span class="material-symbols-outlined text-muted-foreground text-base flex-shrink-0">schedule</span>
+              <span class="text-muted-foreground">Durasi:</span>
+              <span class="font-semibold text-foreground">{{ active().duration }}</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <span class="material-symbols-outlined text-muted-foreground text-base flex-shrink-0">payments</span>
+              <span class="text-muted-foreground">Mulai dari:</span>
+              <span class="font-display font-bold text-lg" [style.color]="active().color"
+                >{{ active().price }}/{{ active().period.split(' ')[1] }}</span
+              >
+            </div>
+          </div>
+
+          <button
+            class="w-full py-3.5 rounded-2xl font-bold text-sm text-white transition-all hover:scale-105 shadow-md"
+            [style.background-color]="active().color"
+          >
+            Beli Proteksi {{ active().variant }}
+          </button>
+        </div>
+
+        <!-- Pros -->
+        <div class="bg-card rounded-3xl p-6 border border-border shadow-sm">
+          <h4 class="font-bold text-foreground mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined" [style.color]="active().color">verified</span>
+            Keunggulan Produk
+          </h4>
+          <ul class="space-y-2.5">
+            @for (pro of active().pros; track pro) {
+              <li class="flex items-center gap-2 text-sm text-foreground">
+                <span
+                  class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0"
+                  [style.background-color]="active().color + '22'"
+                >
+                  <span class="material-symbols-outlined text-xs" [style.color]="active().color">check</span>
+                </span>
+                {{ pro }}
+              </li>
+            }
+          </ul>
+        </div>
+
+        <!-- Syarat -->
+        <div class="bg-card rounded-3xl p-6 border border-border shadow-sm">
+          <h4 class="font-bold text-foreground mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-muted-foreground">info</span>
+            Syarat &amp; Ketentuan
+          </h4>
+          <ul class="space-y-2">
+            @for (s of active().syarat; track s) {
+              <li class="flex items-start gap-2 text-sm text-muted-foreground">
+                <span class="w-1.5 h-1.5 rounded-full bg-muted-foreground mt-2 flex-shrink-0"></span>
+                {{ s }}
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right: highlights + table -->
+      <div class="lg:col-span-3 space-y-5">
+        <div class="bg-card rounded-3xl p-7 border border-border shadow-sm">
+          <h4 class="font-bold text-foreground mb-5">Manfaat Utama</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            @for (h of active().highlights; track h.label) {
+              <div
+                class="rounded-2xl p-4 text-center"
+                [style.background-color]="active().color + '11'"
+                [style.border]="'1px solid ' + active().color + '33'"
+              >
+                <div class="material-symbols-outlined text-2xl mb-2" [style.color]="active().color">{{ h.icon }}</div>
+                <p class="text-xs text-muted-foreground mb-1">{{ h.label }}</p>
+                <p class="font-display font-black text-foreground text-sm" [style.color]="active().color">{{ h.value }}</p>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="bg-card rounded-3xl border border-border shadow-sm overflow-hidden">
+          <div class="p-6 border-b border-border flex items-center gap-2">
+            <span class="material-symbols-outlined" [style.color]="active().color">description</span>
+            <h4 class="font-bold text-foreground">Rincian Manfaat Lengkap</h4>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr [style.background-color]="active().color + '18'">
+                  <th class="text-left px-5 py-3 font-bold text-foreground">Kategori</th>
+                  <th class="text-left px-5 py-3 font-bold text-foreground">Manfaat</th>
+                  <th class="text-right px-5 py-3 font-bold text-foreground">Nilai</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of active().coverageDetails; track row.kategori; let i = $index) {
+                  <tr [ngClass]="i % 2 === 0 ? 'bg-card' : 'bg-muted/50'">
+                    <td class="px-5 py-3 font-semibold text-foreground whitespace-nowrap">{{ row.kategori }}</td>
+                    <td class="px-5 py-3 text-muted-foreground">{{ row.manfaat }}</td>
+                    <td class="px-5 py-3 text-right font-bold whitespace-nowrap" [style.color]="active().color">{{ row.nilai }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <div class="px-5 py-4 bg-muted/30 border-t border-border">
+            <p class="text-xs text-muted-foreground">
+              * Nilai manfaat berdasarkan plan standar. Nilai dapat bervariasi sesuai plan yang
+              dipilih. Lihat polis untuk detail lengkap.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Comparison table -->
+<section class="py-24 bg-background">
+  <div class="max-w-container-max mx-auto px-5">
+    <div class="text-center mb-12">
+      <span class="inline-block bg-accent text-navy text-xs font-bold px-4 py-1.5 rounded-full mb-4">PERBANDINGAN</span>
+      <h2 class="font-display text-4xl lg:text-5xl font-black text-foreground">
+        Bandingkan Semua<span class="text-primary"> Produk</span>
+      </h2>
+      <p class="text-muted-foreground mt-4 max-w-xl mx-auto">Pilih produk yang paling sesuai dengan kebutuhan perjalanan Anda.</p>
+    </div>
+
+    <div class="bg-card rounded-3xl border border-border shadow-sm overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm min-w-[640px]">
+          <thead>
+            <tr class="border-b border-border">
+              <th class="text-left px-6 py-5 font-bold text-foreground w-44">Fitur / Manfaat</th>
+              @for (col of comparisonCols; track col.key) {
+                <th class="text-center px-4 py-5 font-bold">
+                  <div class="flex flex-col items-center gap-1">
+                    <span class="material-symbols-outlined text-xl" [style.color]="col.color">{{ col.icon }}</span>
+                    <span class="font-display text-sm font-black" [style.color]="col.color">{{ col.label }}</span>
+                  </div>
+                </th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of comparisonRows; track row.fitur; let i = $index) {
+              <tr class="border-b border-border last:border-0" [ngClass]="i % 2 === 0 ? '' : 'bg-muted/30'">
+                <td class="px-6 py-4 font-semibold text-foreground text-xs lg:text-sm">{{ row.fitur }}</td>
+                @for (col of comparisonCols; track col.key) {
+                  <td class="px-4 py-4 text-center text-xs lg:text-sm">
+                    @if (isDash(row[col.key])) {
+                      <span class="text-muted-foreground/40 font-bold text-lg">—</span>
+                    } @else if (isCheck(row[col.key])) {
+                      <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-green-100 text-green-700 font-bold text-xs">✓</span>
+                    } @else {
+                      <span class="font-semibold text-foreground">{{ row[col.key] }}</span>
+                    }
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mt-0 bg-card border border-border rounded-b-3xl -mt-1 grid grid-cols-5 divide-x divide-border overflow-hidden">
+      <div class="px-6 py-4 flex items-center">
+        <span class="text-xs font-bold text-muted-foreground uppercase tracking-wide">Beli Sekarang</span>
+      </div>
+      @for (col of comparisonCols; track col.key) {
+        <div class="px-4 py-4 flex items-center justify-center">
+          <button
+            class="w-full py-2.5 rounded-xl font-bold text-xs transition-all hover:scale-105 shadow-sm"
+            [style.background-color]="col.color"
+            [style.color]="col.key === 'sehat' ? '#0d1a2e' : '#fff'"
+          >
+            Beli {{ col.label }}
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,60 @@
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-border shadow-sm">
+  <div class="max-w-container-max mx-auto px-5 h-16 flex items-center justify-between">
+    <a routerLink="/" (click)="closeMobile()" class="flex items-center">
+      <img src="assets/images/logo.jpg" alt="Panin Dai-ichi Life" class="h-8 object-contain" />
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-6">
+      @for (link of navLinks; track link.path) {
+        <a
+          [routerLink]="link.path"
+          routerLinkActive="text-primary"
+          [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+          class="text-sm font-semibold text-foreground/70 hover:text-primary transition-colors"
+          >{{ link.label }}</a
+        >
+      }
+    </nav>
+
+    <div class="hidden lg:flex items-center gap-3">
+      <a href="tel:1500280" class="flex items-center gap-2 text-sm font-bold text-secondary">
+        <span class="material-symbols-outlined text-base">call</span>1500-280
+      </a>
+      <a
+        routerLink="/produk"
+        class="bg-primary text-white text-sm font-bold px-5 py-2.5 rounded-xl hover:bg-primary-hover transition-colors"
+        >Beli Polis</a
+      >
+    </div>
+
+    <button
+      class="lg:hidden p-2 rounded-lg text-foreground"
+      (click)="toggleMobile()"
+      [attr.aria-expanded]="mobileOpen()"
+      aria-label="Buka menu navigasi"
+    >
+      <span class="material-symbols-outlined">{{ mobileOpen() ? 'close' : 'menu' }}</span>
+    </button>
+  </div>
+
+  @if (mobileOpen()) {
+    <div class="lg:hidden bg-white border-t border-border px-5 py-4 space-y-3">
+      @for (link of navLinks; track link.path) {
+        <a
+          [routerLink]="link.path"
+          (click)="closeMobile()"
+          routerLinkActive="text-primary"
+          [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+          class="block text-sm font-semibold text-foreground/70 py-1.5"
+          >{{ link.label }}</a
+        >
+      }
+      <a
+        routerLink="/produk"
+        (click)="closeMobile()"
+        class="block bg-primary text-white text-sm font-bold px-5 py-3 rounded-xl text-center mt-2"
+        >Beli Polis Sekarang</a
+      >
+    </div>
+  }
+</header>

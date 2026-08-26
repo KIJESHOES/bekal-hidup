@@ -1,0 +1,62 @@
+<footer class="bg-navy text-white py-16">
+  <div class="max-w-container-max mx-auto px-5">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+      <div>
+        <div class="bg-white inline-block rounded-xl p-2 mb-5">
+          <img src="assets/images/logo.jpg" alt="Panin Dai-ichi Life" class="h-8 object-contain" />
+        </div>
+        <p class="text-white/60 text-sm leading-relaxed">
+          PT Panin Dai-ichi Life adalah perusahaan asuransi jiwa yang telah melayani jutaan
+          keluarga Indonesia sejak 1974.
+        </p>
+        <div class="flex gap-3 mt-5">
+          @for (badge of badges; track badge) {
+            <div class="bg-white/10 text-white/70 text-xs font-bold px-3 py-1.5 rounded-lg border border-white/10">
+              {{ badge }}
+            </div>
+          }
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-white mb-4">Produk Perjalanan</h4>
+        <ul class="space-y-2.5 text-sm text-white/60">
+          @for (item of productLinks; track item) {
+            <li><a routerLink="/produk" class="hover:text-accent transition-colors">{{ item }}</a></li>
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-white mb-4">Perusahaan</h4>
+        <ul class="space-y-2.5 text-sm text-white/60">
+          @for (item of companyLinks; track item) {
+            <li><a routerLink="/tentang" class="hover:text-accent transition-colors">{{ item }}</a></li>
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-white mb-4">Bantuan</h4>
+        <ul class="space-y-2.5 text-sm text-white/60">
+          @for (item of helpLinks; track item) {
+            <li><a routerLink="/klaim" class="hover:text-accent transition-colors">{{ item }}</a></li>
+          }
+        </ul>
+        <div class="mt-6 space-y-2 text-sm">
+          <div class="flex items-center gap-2 text-white/60">
+            <span class="material-symbols-outlined text-accent text-base">call</span>1500-280
+          </div>
+          <div class="flex items-center gap-2 text-white/60">
+            <span class="material-symbols-outlined text-accent text-base">mail</span>cs&#64;panindaiichi.co.id
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between gap-4 text-sm text-white/40">
+      <p>&copy; {{ year }} PT Panin Dai-ichi Life Insurance. Seluruh hak cipta dilindungi.</p>
+      <p>Terdaftar dan diawasi oleh Otoritas Jasa Keuangan (OJK)</p>
+    </div>
+  </div>
+</footer>
