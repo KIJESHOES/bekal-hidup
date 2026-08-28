@@ -6,16 +6,25 @@ const useSsl = process.env.DB_SSL === 'true';
 const options = {
   dialect: 'postgres',
   logging,
+
   define: {
     freezeTableName: true,
   },
+
+  pool: {
+    max: Number(process.env.DB_POOL_MAX || 2),
+    min: 0,
+    acquire: 30000,
+    idle: 10000,
+  },
+
   dialectOptions: useSsl
     ? {
-        ssl: {
-          require: true,
-          rejectUnauthorized: false,
-        },
-      }
+      ssl: {
+        require: true,
+        rejectUnauthorized: false,
+      },
+    }
     : {},
 };
 

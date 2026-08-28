@@ -2,7 +2,6 @@
 <section class="bg-secondary py-16 relative overflow-hidden">
   <div class="absolute top-0 right-0 w-72 h-72 bg-accent rounded-bl-[100px] opacity-20"></div>
   <div class="relative max-w-container-max mx-auto px-5 text-center">
-    <span class="inline-block bg-accent text-navy text-xs font-bold px-4 py-1.5 rounded-full mb-4">LAYANAN KLAIM</span>
     <h1 class="font-display text-4xl lg:text-5xl font-black text-white leading-tight">
       Klaim Mudah &amp;<span class="text-accent"> Bayar Cepat</span>
     </h1>
@@ -23,27 +22,28 @@
         </h2>
         <div class="space-y-4">
           @for (item of serviceHighlights; track item.text) {
-            <div class="flex items-center gap-3 text-white/90">
-              <div class="w-9 h-9 bg-white/15 rounded-xl flex items-center justify-center flex-shrink-0">
-                <span class="material-symbols-outlined text-white text-lg">{{ item.icon }}</span>
-              </div>
-              <span class="font-medium text-sm">{{ item.text }}</span>
+          <div class="flex items-center gap-3 text-white/90">
+            <div class="w-9 h-9 bg-white/15 rounded-xl flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-white text-lg">{{ item.icon }}</span>
             </div>
+            <span class="font-medium text-sm">{{ item.text }}</span>
+          </div>
           }
         </div>
       </div>
       <div class="grid gap-4">
         @for (c of channels; track c.label) {
-          <div class="bg-white rounded-3xl p-6 flex items-center gap-5">
-            <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0" [style.background-color]="c.bg">
-              <span class="material-symbols-outlined text-2xl text-white">{{ c.icon }}</span>
-            </div>
-            <div>
-              <p class="text-xs text-muted-foreground font-semibold uppercase tracking-wide mb-0.5">{{ c.label }}</p>
-              <p class="font-bold text-foreground">{{ c.value }}</p>
-              <p class="text-xs text-muted-foreground">{{ c.sub }}</p>
-            </div>
+        <div class="bg-white rounded-3xl p-6 flex items-center gap-5">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0"
+            [style.background-color]="c.bg">
+            <span class="material-symbols-outlined text-2xl text-white">{{ c.icon }}</span>
           </div>
+          <div>
+            <p class="text-xs text-muted-foreground font-semibold uppercase tracking-wide mb-0.5">{{ c.label }}</p>
+            <p class="font-bold text-foreground">{{ c.value }}</p>
+            <p class="text-xs text-muted-foreground">{{ c.sub }}</p>
+          </div>
+        </div>
         }
       </div>
     </div>
@@ -53,20 +53,19 @@
 <!-- Steps -->
 <section class="max-w-container-max mx-auto px-5 py-24">
   <div class="text-center mb-14">
-    <span class="inline-block bg-accent text-navy text-xs font-bold px-4 py-1.5 rounded-full mb-4">ALUR PENGAJUAN</span>
     <h2 class="font-display text-4xl lg:text-5xl font-black text-foreground">
       Empat Langkah<span class="text-secondary"> Mudah</span>
     </h2>
   </div>
   <div class="grid md:grid-cols-4 gap-md">
     @for (step of steps; track step.title; let i = $index) {
-      <div class="bg-card border border-border rounded-3xl p-md text-center space-y-sm shadow-sm">
-        <div class="w-12 h-12 mx-auto bg-secondary/10 text-secondary rounded-full flex items-center justify-center">
-          <span class="material-symbols-outlined">{{ step.icon }}</span>
-        </div>
-        <p class="font-bold text-foreground">{{ i + 1 }}. {{ step.title }}</p>
-        <p class="text-sm text-muted-foreground">{{ step.desc }}</p>
+    <div class="bg-card border border-border rounded-3xl p-md text-center space-y-sm shadow-sm">
+      <div class="w-12 h-12 mx-auto bg-secondary/10 text-secondary rounded-full flex items-center justify-center">
+        <span class="material-symbols-outlined">{{ step.icon }}</span>
       </div>
+      <p class="font-bold text-foreground">{{ i + 1 }}. {{ step.title }}</p>
+      <p class="text-sm text-muted-foreground">{{ step.desc }}</p>
+    </div>
     }
   </div>
 </section>
@@ -78,10 +77,10 @@
       <h2 class="font-display text-3xl font-black text-foreground mb-md">Dokumen yang Diperlukan</h2>
       <ul class="space-y-sm">
         @for (doc of documents; track doc) {
-          <li class="flex items-start gap-sm bg-card p-sm rounded-2xl border border-border">
-            <span class="material-symbols-outlined text-primary">description</span>
-            <span class="text-sm text-foreground">{{ doc }}</span>
-          </li>
+        <li class="flex items-start gap-sm bg-card p-sm rounded-2xl border border-border">
+          <span class="material-symbols-outlined text-primary">description</span>
+          <span class="text-sm text-foreground">{{ doc }}</span>
+        </li>
         }
       </ul>
     </div>
@@ -104,159 +103,116 @@
 <!-- Claim form -->
 <section class="max-w-3xl mx-auto px-5 py-24">
   <div class="text-center mb-lg">
-    <span class="inline-block bg-accent text-navy text-xs font-bold px-4 py-1.5 rounded-full mb-4">FORMULIR</span>
     <h2 class="font-display text-4xl font-black text-foreground">Ajukan Klaim Sekarang</h2>
   </div>
 
   @if (submitted()) {
-    <div class="bg-secondary/10 border border-secondary text-secondary rounded-3xl p-lg text-center space-y-sm">
-      <span class="material-symbols-outlined text-5xl">task_alt</span>
-      <h3 class="font-display text-2xl font-black">Klaim Berhasil Diajukan</h3>
-      <p class="text-sm text-foreground/80">
-        Terima kasih. Tim kami akan meninjau pengajuan Anda dan menghubungi Anda melalui email
-        dalam 1-2 hari kerja.
-      </p>
-      <button
-        (click)="submitted.set(false)"
-        class="mt-sm px-md py-sm bg-primary text-white font-bold rounded-xl hover:bg-primary-hover transition-colors"
-      >
-        Ajukan Klaim Lain
-      </button>
-    </div>
+  <div class="bg-secondary/10 border border-secondary text-secondary rounded-3xl p-lg text-center space-y-sm">
+    <span class="material-symbols-outlined text-5xl">task_alt</span>
+    <h3 class="font-display text-2xl font-black">Klaim Berhasil Diajukan</h3>
+    <p class="text-sm text-foreground/80">
+      Terima kasih. Tim kami akan meninjau pengajuan Anda dan menghubungi Anda melalui email
+      dalam 1-2 hari kerja.
+    </p>
+    <button (click)="submitted.set(false)"
+      class="mt-sm px-md py-sm bg-primary text-white font-bold rounded-xl hover:bg-primary-hover transition-colors">
+      Ajukan Klaim Lain
+    </button>
+  </div>
   } @else {
-    @if (errorMessage()) {
-      <div class="mb-4 flex items-start gap-2 bg-primary/10 text-primary text-sm rounded-xl p-3">
-        <span class="material-symbols-outlined text-base flex-shrink-0">error</span>
-        <span>{{ errorMessage() }}</span>
-      </div>
-    }
-    <form [formGroup]="claimForm" (ngSubmit)="submitClaim()" class="bg-card border border-border rounded-3xl p-lg space-y-md shadow-sm">
-      <div class="grid sm:grid-cols-2 gap-md">
-        <div class="space-y-xs">
-          <label class="text-xs font-semibold text-muted-foreground block" for="policyNumber">Nomor Polis</label>
-          <input
-            id="policyNumber"
-            formControlName="policyNumber"
-            type="text"
-            placeholder="Contoh: BH-2026-000123"
-            class="w-full px-4 py-3 border rounded-xl outline-none bg-input-background focus:ring-2 focus:ring-secondary text-sm"
-            [class.border-primary]="isInvalid('policyNumber')"
-            [class.border-border]="!isInvalid('policyNumber')"
-          />
-          @if (isInvalid('policyNumber')) {
-            <p class="text-primary text-xs">Nomor polis wajib diisi.</p>
-          }
-        </div>
-
-        <div class="space-y-xs">
-          <label class="text-xs font-semibold text-muted-foreground block" for="fullName">Nama Lengkap</label>
-          <input
-            id="fullName"
-            formControlName="fullName"
-            type="text"
-            placeholder="Nama sesuai polis"
-            class="w-full px-4 py-3 border rounded-xl outline-none bg-input-background focus:ring-2 focus:ring-secondary text-sm"
-            [class.border-primary]="isInvalid('fullName')"
-            [class.border-border]="!isInvalid('fullName')"
-          />
-          @if (isInvalid('fullName')) {
-            <p class="text-primary text-xs">Nama lengkap wajib diisi.</p>
-          }
-        </div>
-
-        <div class="space-y-xs">
-          <label class="text-xs font-semibold text-muted-foreground block" for="email">Email</label>
-          <input
-            id="email"
-            formControlName="email"
-            type="email"
-            placeholder="nama@email.com"
-            class="w-full px-4 py-3 border rounded-xl outline-none bg-input-background focus:ring-2 focus:ring-secondary text-sm"
-            [class.border-primary]="isInvalid('email')"
-            [class.border-border]="!isInvalid('email')"
-          />
-          @if (isInvalid('email')) {
-            <p class="text-primary text-xs">Masukkan alamat email yang valid.</p>
-          }
-        </div>
-
-        <div class="space-y-xs">
-          <label class="text-xs font-semibold text-muted-foreground block" for="phone">Nomor Telepon</label>
-          <input
-            id="phone"
-            formControlName="phone"
-            type="tel"
-            placeholder="08xx-xxxx-xxxx"
-            class="w-full px-4 py-3 border rounded-xl outline-none bg-input-background focus:ring-2 focus:ring-secondary text-sm"
-            [class.border-primary]="isInvalid('phone')"
-            [class.border-border]="!isInvalid('phone')"
-          />
-          @if (isInvalid('phone')) {
-            <p class="text-primary text-xs">Nomor telepon wajib diisi.</p>
-          }
-        </div>
-
-        <div class="space-y-xs">
-          <label class="text-xs font-semibold text-muted-foreground block" for="claimType">Jenis Klaim</label>
-          <select
-            id="claimType"
-            formControlName="claimType"
-            class="w-full px-4 py-3 border rounded-xl outline-none bg-input-background focus:ring-2 focus:ring-secondary text-sm"
-            [class.border-primary]="isInvalid('claimType')"
-            [class.border-border]="!isInvalid('claimType')"
-          >
-            <option value="" disabled>Pilih jenis klaim</option>
-            @for (type of claimTypes; track type) {
-              <option [value]="type">{{ type }}</option>
-            }
-          </select>
-          @if (isInvalid('claimType')) {
-            <p class="text-primary text-xs">Pilih jenis klaim.</p>
-          }
-        </div>
-
-        <div class="space-y-xs">
-          <label class="text-xs font-semibold text-muted-foreground block" for="incidentDate">Tanggal Kejadian</label>
-          <input
-            id="incidentDate"
-            formControlName="incidentDate"
-            type="date"
-            class="w-full px-4 py-3 border rounded-xl outline-none bg-input-background focus:ring-2 focus:ring-secondary text-sm"
-            [class.border-primary]="isInvalid('incidentDate')"
-            [class.border-border]="!isInvalid('incidentDate')"
-          />
-          @if (isInvalid('incidentDate')) {
-            <p class="text-primary text-xs">Tanggal kejadian wajib diisi.</p>
-          }
-        </div>
+  @if (errorMessage()) {
+  <div class="mb-4 flex items-start gap-2 bg-primary/10 text-primary text-sm rounded-xl p-3">
+    <span class="material-symbols-outlined text-base flex-shrink-0">error</span>
+    <span>{{ errorMessage() }}</span>
+  </div>
+  }
+  <form [formGroup]="claimForm" (ngSubmit)="submitClaim()"
+    class="bg-card border border-border rounded-3xl p-lg space-y-md shadow-sm">
+    <div class="grid sm:grid-cols-2 gap-md">
+      <div class="space-y-xs">
+        <label class="text-xs font-semibold text-muted-foreground block" for="policyNumber">Nomor Polis</label>
+        <input id="policyNumber" formControlName="policyNumber" type="text" placeholder="Contoh: BH-2026-000123"
+          class="w-full px-4 py-3 border rounded-xl outline-none bg-input-background focus:ring-2 focus:ring-secondary text-sm"
+          [class.border-primary]="isInvalid('policyNumber')" [class.border-border]="!isInvalid('policyNumber')" />
+        @if (isInvalid('policyNumber')) {
+        <p class="text-primary text-xs">Nomor polis wajib diisi.</p>
+        }
       </div>
 
       <div class="space-y-xs">
-        <label class="text-xs font-semibold text-muted-foreground block" for="description">Kronologi Kejadian</label>
-        <textarea
-          id="description"
-          formControlName="description"
-          rows="4"
-          placeholder="Jelaskan kejadian secara singkat dan jelas (minimal 20 karakter)"
+        <label class="text-xs font-semibold text-muted-foreground block" for="fullName">Nama Lengkap</label>
+        <input id="fullName" formControlName="fullName" type="text" placeholder="Nama sesuai polis"
           class="w-full px-4 py-3 border rounded-xl outline-none bg-input-background focus:ring-2 focus:ring-secondary text-sm"
-          [class.border-primary]="isInvalid('description')"
-          [class.border-border]="!isInvalid('description')"
-        ></textarea>
-        @if (isInvalid('description')) {
-          <p class="text-primary text-xs">Kronologi minimal 20 karakter.</p>
+          [class.border-primary]="isInvalid('fullName')" [class.border-border]="!isInvalid('fullName')" />
+        @if (isInvalid('fullName')) {
+        <p class="text-primary text-xs">Nama lengkap wajib diisi.</p>
         }
       </div>
 
-      <button
-        type="submit"
-        [disabled]="submitting()"
-        class="w-full bg-primary text-white font-bold py-4 rounded-2xl hover:bg-primary-hover transition-all hover:scale-105 shadow-lg disabled:opacity-60 flex items-center justify-center gap-2"
-      >
-        @if (submitting()) {
-          <span class="material-symbols-outlined animate-spin text-lg">progress_activity</span>
+      <div class="space-y-xs">
+        <label class="text-xs font-semibold text-muted-foreground block" for="email">Email</label>
+        <input id="email" formControlName="email" type="email" placeholder="nama@email.com"
+          class="w-full px-4 py-3 border rounded-xl outline-none bg-input-background focus:ring-2 focus:ring-secondary text-sm"
+          [class.border-primary]="isInvalid('email')" [class.border-border]="!isInvalid('email')" />
+        @if (isInvalid('email')) {
+        <p class="text-primary text-xs">Masukkan alamat email yang valid.</p>
         }
-        Kirim Pengajuan Klaim
-      </button>
-    </form>
+      </div>
+
+      <div class="space-y-xs">
+        <label class="text-xs font-semibold text-muted-foreground block" for="phone">Nomor Telepon</label>
+        <input id="phone" formControlName="phone" type="tel" placeholder="08xx-xxxx-xxxx"
+          class="w-full px-4 py-3 border rounded-xl outline-none bg-input-background focus:ring-2 focus:ring-secondary text-sm"
+          [class.border-primary]="isInvalid('phone')" [class.border-border]="!isInvalid('phone')" />
+        @if (isInvalid('phone')) {
+        <p class="text-primary text-xs">Nomor telepon wajib diisi.</p>
+        }
+      </div>
+
+      <div class="space-y-xs">
+        <label class="text-xs font-semibold text-muted-foreground block" for="claimType">Jenis Klaim</label>
+        <select id="claimType" formControlName="claimType"
+          class="w-full px-4 py-3 border rounded-xl outline-none bg-input-background focus:ring-2 focus:ring-secondary text-sm"
+          [class.border-primary]="isInvalid('claimType')" [class.border-border]="!isInvalid('claimType')">
+          <option value="" disabled>Pilih jenis klaim</option>
+          @for (type of claimTypes; track type) {
+          <option [value]="type">{{ type }}</option>
+          }
+        </select>
+        @if (isInvalid('claimType')) {
+        <p class="text-primary text-xs">Pilih jenis klaim.</p>
+        }
+      </div>
+
+      <div class="space-y-xs">
+        <label class="text-xs font-semibold text-muted-foreground block" for="incidentDate">Tanggal Kejadian</label>
+        <input id="incidentDate" formControlName="incidentDate" type="date"
+          class="w-full px-4 py-3 border rounded-xl outline-none bg-input-background focus:ring-2 focus:ring-secondary text-sm"
+          [class.border-primary]="isInvalid('incidentDate')" [class.border-border]="!isInvalid('incidentDate')" />
+        @if (isInvalid('incidentDate')) {
+        <p class="text-primary text-xs">Tanggal kejadian wajib diisi.</p>
+        }
+      </div>
+    </div>
+
+    <div class="space-y-xs">
+      <label class="text-xs font-semibold text-muted-foreground block" for="description">Kronologi Kejadian</label>
+      <textarea id="description" formControlName="description" rows="4"
+        placeholder="Jelaskan kejadian secara singkat dan jelas (minimal 20 karakter)"
+        class="w-full px-4 py-3 border rounded-xl outline-none bg-input-background focus:ring-2 focus:ring-secondary text-sm"
+        [class.border-primary]="isInvalid('description')" [class.border-border]="!isInvalid('description')"></textarea>
+      @if (isInvalid('description')) {
+      <p class="text-primary text-xs">Kronologi minimal 20 karakter.</p>
+      }
+    </div>
+
+    <button type="submit" [disabled]="submitting()"
+      class="w-full bg-primary text-white font-bold py-4 rounded-2xl hover:bg-primary-hover transition-all hover:scale-105 shadow-lg disabled:opacity-60 flex items-center justify-center gap-2">
+      @if (submitting()) {
+      <span class="material-symbols-outlined animate-spin text-lg">progress_activity</span>
+      }
+      Kirim Pengajuan Klaim
+    </button>
+  </form>
   }
 </section>

@@ -50,6 +50,7 @@ app.use((err, _req, res, _next) => {
 async function start() {
   try {
     await initDatabase();
+
     app.listen(PORT, () => {
       console.log(`Bekal Hidup API berjalan di http://localhost:${PORT}`);
       console.log('Database ORM: Sequelize + PostgreSQL');
@@ -60,4 +61,12 @@ async function start() {
   }
 }
 
-start();
+// Hanya menjalankan listen() ketika dipanggil langsung.
+// Netlify Function hanya akan meng-import app.
+if (require.main === module) {
+  start();
+}
+
+module.exports = {
+  app,
+};

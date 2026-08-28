@@ -1,0 +1,25 @@
+[build]
+  command = "echo Building Bekal Hidup API"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  external_node_modules = [
+    "express",
+    "serverless-http",
+    "sequelize",
+    "pg",
+    "pg-hstore",
+    "bcryptjs",
+    "cors",
+    "dotenv",
+    "google-auth-library",
+    "jsonwebtoken",
+    "midtrans-client"
+  ]
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
