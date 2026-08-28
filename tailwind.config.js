@@ -1,0 +1,55 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ["./src/**/*.{html,ts}"],
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "#D92B36",
+        "primary-hover": "#B9232C",
+        secondary: "#0B6FA4",
+        accent: "#FFD100",
+        sky: "#16A3D9",
+        navy: "#0B6FA4",
+        background: "#F7FAFC",
+        foreground: "#17324A",
+        card: "#FFFFFF",
+        muted: "#EDF4F8",
+        "muted-foreground": "#66788A",
+        border: "rgba(11, 111, 164, 0.16)",
+        "input-background": "#F3F7FA",
+        pandai: "#16A3D9",
+        sehat: "#FFD100",
+        xpress: "#0B6FA4",
+        bunda: "#D92B36",
+      },
+      borderRadius: {
+        DEFAULT: "1rem",
+        sm: "0.5rem",
+        md: "0.75rem",
+        lg: "1rem",
+        xl: "1.5rem",
+        "2xl": "1.5rem",
+        "3xl": "2rem",
+        full: "9999px",
+      },
+      fontFamily: {
+        display: ["Poppins", "sans-serif"],
+        sans: ["Plus Jakarta Sans", "sans-serif"],
+      },
+      maxWidth: { "container-max": "1280px" },
+      spacing: {
+        md: "24px",
+        xl: "80px",
+        xs: "4px",
+        lg: "48px",
+        base: "8px",
+        sm: "12px",
+      },
+      boxShadow: {
+        soft: "0 18px 50px rgba(18, 67, 103, 0.10)",
+      },
+    },
+  },
+  plugins: [],
+};

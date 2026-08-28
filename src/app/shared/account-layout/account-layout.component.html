@@ -1,0 +1,45 @@
+<section class="bg-background min-h-[calc(100vh-64px)] py-10 lg:py-14">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="mb-7">
+      <p class="text-xs font-bold tracking-[0.16em] uppercase text-secondary">Akun Nasabah</p>
+      <h1 class="font-display text-3xl font-black text-foreground mt-1">Kelola data dan polis Anda</h1>
+    </div>
+
+    <div class="grid lg:grid-cols-[250px_minmax(0,1fr)] gap-6 items-start">
+      <aside class="lg:sticky lg:top-24 bg-white border border-border rounded-3xl p-4 shadow-sm">
+        <div class="px-3 pt-2 pb-4 border-b border-border mb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-secondary/10 text-secondary flex items-center justify-center font-black">
+              {{ auth.user()?.name?.charAt(0) }}
+            </div>
+            <div class="min-w-0">
+              <p class="font-bold text-foreground text-sm truncate">{{ auth.user()?.name }}</p>
+              <p class="text-xs text-muted-foreground truncate">{{ auth.user()?.email }}</p>
+            </div>
+          </div>
+        </div>
+
+        <nav class="space-y-1">
+          @for (link of links; track link.path) {
+          <a [routerLink]="link.path" routerLinkActive="bg-secondary/10 text-secondary"
+            [routerLinkActiveOptions]="{ exact: link.exact }"
+            class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-foreground/70 hover:bg-muted hover:text-foreground transition-colors">
+            <span class="material-symbols-outlined text-lg">{{ link.icon }}</span>
+            {{ link.label }}
+          </a>
+          }
+        </nav>
+
+        <button (click)="logout()"
+          class="mt-4 w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-bold text-primary hover:bg-primary/5 border-t border-border">
+          <span class="material-symbols-outlined text-lg">logout</span>
+          Keluar
+        </button>
+      </aside>
+
+      <div class="min-w-0">
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  </div>
+</section>

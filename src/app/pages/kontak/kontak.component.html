@@ -1,0 +1,129 @@
+<section class="bg-secondary py-16 relative overflow-hidden">
+  <div class="absolute top-0 right-0 w-72 h-72 bg-accent rounded-bl-[100px] opacity-20"></div>
+  <div class="relative max-w-container-max mx-auto px-5 text-center">
+    <span class="inline-block bg-accent text-navy text-xs font-bold px-4 py-1.5 rounded-full mb-4">HUBUNGI KAMI</span>
+    <h1 class="font-display text-4xl lg:text-5xl font-black text-white leading-tight">
+      Kami Siap<span class="text-accent"> Membantu</span>
+    </h1>
+    <p class="text-white/80 mt-4 max-w-xl mx-auto">
+      Ada pertanyaan seputar produk, polis, atau klaim? Tim kami siap membantu Anda.
+    </p>
+  </div>
+</section>
+
+<section class="max-w-container-max mx-auto px-5 py-24 grid lg:grid-cols-3 gap-lg">
+  <!-- Channels -->
+  <div class="space-y-md">
+    @for (channel of channels; track channel.title) {
+      <div class="bg-card border border-border rounded-3xl p-md flex items-start gap-sm shadow-sm">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0" [style.background-color]="channel.bg">
+          <span class="material-symbols-outlined text-2xl text-white">{{ channel.icon }}</span>
+        </div>
+        <div>
+          <p class="text-xs text-muted-foreground font-semibold uppercase tracking-wide mb-0.5">{{ channel.title }}</p>
+          <p class="font-bold text-foreground">{{ channel.value }}</p>
+          <p class="text-xs text-muted-foreground">{{ channel.desc }}</p>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Contact form -->
+  <div class="lg:col-span-2">
+    @if (submitted()) {
+      <div class="bg-secondary/10 border border-secondary text-secondary rounded-3xl p-lg text-center space-y-sm h-full flex flex-col items-center justify-center">
+        <span class="material-symbols-outlined text-5xl">mark_email_read</span>
+        <h3 class="font-display text-2xl font-black">Pesan Terkirim</h3>
+        <p class="text-sm text-foreground/80">Terima kasih sudah menghubungi kami. Tim kami akan segera membalas pesan Anda.</p>
+        <button
+          (click)="submitted.set(false)"
+          class="mt-sm px-md py-sm bg-primary text-white font-bold rounded-xl hover:bg-primary-hover transition-colors"
+        >
+          Kirim Pesan Lain
+        </button>
+      </div>
+    } @else {
+      @if (errorMessage()) {
+        <div class="mb-4 flex items-start gap-2 bg-primary/10 text-primary text-sm rounded-xl p-3">
+          <span class="material-symbols-outlined text-base flex-shrink-0">error</span>
+          <span>{{ errorMessage() }}</span>
+        </div>
+      }
+      <form [formGroup]="contactForm" (ngSubmit)="submitContact()" class="bg-card border border-border rounded-3xl p-lg space-y-md shadow-sm">
+        <div class="grid sm:grid-cols-2 gap-md">
+          <div class="space-y-xs">
+            <label class="text-xs font-semibold text-muted-foreground block" for="name">Nama Lengkap</label>
+            <input
+              id="name"
+              formControlName="name"
+              type="text"
+              class="w-full px-4 py-3 border rounded-xl outline-none bg-input-background focus:ring-2 focus:ring-secondary text-sm"
+              [class.border-primary]="isInvalid('name')"
+              [class.border-border]="!isInvalid('name')"
+            />
+            @if (isInvalid('name')) {
+              <p class="text-primary text-xs">Nama wajib diisi.</p>
+            }
+          </div>
+
+          <div class="space-y-xs">
+            <label class="text-xs font-semibold text-muted-foreground block" for="email">Email</label>
+            <input
+              id="email"
+              formControlName="email"
+              type="email"
+              class="w-full px-4 py-3 border rounded-xl outline-none bg-input-background focus:ring-2 focus:ring-secondary text-sm"
+              [class.border-primary]="isInvalid('email')"
+              [class.border-border]="!isInvalid('email')"
+            />
+            @if (isInvalid('email')) {
+              <p class="text-primary text-xs">Masukkan alamat email yang valid.</p>
+            }
+          </div>
+        </div>
+
+        <div class="space-y-xs">
+          <label class="text-xs font-semibold text-muted-foreground block" for="subject">Subjek</label>
+          <input
+            id="subject"
+            formControlName="subject"
+            type="text"
+            placeholder="Contoh: Pertanyaan produk Bekal Proteksi Pandai"
+            class="w-full px-4 py-3 border rounded-xl outline-none bg-input-background focus:ring-2 focus:ring-secondary text-sm"
+            [class.border-primary]="isInvalid('subject')"
+            [class.border-border]="!isInvalid('subject')"
+          />
+          @if (isInvalid('subject')) {
+            <p class="text-primary text-xs">Subjek wajib diisi.</p>
+          }
+        </div>
+
+        <div class="space-y-xs">
+          <label class="text-xs font-semibold text-muted-foreground block" for="message">Pesan</label>
+          <textarea
+            id="message"
+            formControlName="message"
+            rows="5"
+            class="w-full px-4 py-3 border rounded-xl outline-none bg-input-background focus:ring-2 focus:ring-secondary text-sm"
+            [class.border-primary]="isInvalid('message')"
+            [class.border-border]="!isInvalid('message')"
+          ></textarea>
+          @if (isInvalid('message')) {
+            <p class="text-primary text-xs">Pesan minimal 10 karakter.</p>
+          }
+        </div>
+
+        <button
+          type="submit"
+          [disabled]="submitting()"
+          class="w-full bg-primary text-white font-bold py-4 rounded-2xl hover:bg-primary-hover transition-all hover:scale-105 shadow-lg disabled:opacity-60 flex items-center justify-center gap-2"
+        >
+          @if (submitting()) {
+            <span class="material-symbols-outlined animate-spin text-lg">progress_activity</span>
+          }
+          Kirim Pesan
+        </button>
+      </form>
+    }
+  </div>
+</section>

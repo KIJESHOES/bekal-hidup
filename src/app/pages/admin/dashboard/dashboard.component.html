@@ -1,0 +1,164 @@
+<div class="mb-7">
+  <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
+    <div>
+      <h1 class="font-display text-2xl lg:text-3xl font-black text-foreground">Dashboard Administrator</h1>
+      <p class="text-muted-foreground text-sm mt-1">Ringkasan nasabah, polis, pembayaran, klaim, dan leads.</p>
+    </div>
+    <a routerLink="/admin/payments"
+      class="inline-flex items-center gap-2 text-sm font-bold text-secondary bg-secondary/10 px-4 py-2.5 rounded-xl hover:bg-secondary/15">
+      <span class="material-symbols-outlined text-lg">payments</span>Lihat Transaksi
+    </a>
+  </div>
+</div>
+
+@if (stats(); as s) {
+<div class="grid sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6 gap-4 mb-8">
+  <div class="bg-card border border-border rounded-3xl p-5 shadow-sm hover:shadow-soft transition-shadow">
+    <div class="flex items-center justify-between mb-3">
+      <div class="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center"><span
+          class="material-symbols-outlined text-secondary">group</span></div><span
+        class="text-[10px] font-bold text-muted-foreground">NASABAH</span>
+    </div>
+    <p class="font-display text-3xl font-black text-foreground">{{ s.totals.customers }}</p>
+    <p class="text-xs text-muted-foreground mt-1">Total akun nasabah</p>
+  </div>
+  <div class="bg-card border border-border rounded-3xl p-5 shadow-sm hover:shadow-soft transition-shadow">
+    <div class="flex items-center justify-between mb-3">
+      <div class="w-10 h-10 rounded-xl bg-sky/10 flex items-center justify-center"><span
+          class="material-symbols-outlined text-sky">shield_person</span></div><span
+        class="text-[10px] font-bold text-muted-foreground">POLIS AKTIF</span>
+    </div>
+    <p class="font-display text-3xl font-black text-foreground">{{ s.totals.activePolicies }}</p>
+    <p class="text-xs text-muted-foreground mt-1">Dari {{ s.totals.policies }} total polis</p>
+  </div>
+  <div class="bg-card border border-border rounded-3xl p-5 shadow-sm hover:shadow-soft transition-shadow">
+    <div class="flex items-center justify-between mb-3">
+      <div class="w-10 h-10 rounded-xl bg-accent/30 flex items-center justify-center"><span
+          class="material-symbols-outlined text-[#8A6500]">payments</span></div><span
+        class="text-[10px] font-bold text-muted-foreground">PAID</span>
+    </div>
+    <p class="font-display text-3xl font-black text-foreground">{{ s.totals.paidPayments }}</p>
+    <p class="text-xs text-muted-foreground mt-1">{{ s.totals.pendingPayments }} menunggu pembayaran</p>
+  </div>
+  <div class="bg-card border border-border rounded-3xl p-5 shadow-sm hover:shadow-soft transition-shadow">
+    <div class="flex items-center justify-between mb-3">
+      <div class="w-10 h-10 rounded-xl bg-green-100 flex items-center justify-center"><span
+          class="material-symbols-outlined text-green-700">account_balance_wallet</span></div><span
+        class="text-[10px] font-bold text-muted-foreground">REVENUE</span>
+    </div>
+    <p class="font-display text-xl font-black text-foreground leading-tight">{{ money(s.totals.revenue) }}</p>
+    <p class="text-xs text-muted-foreground mt-2">Transaksi berstatus paid</p>
+  </div>
+  <div class="bg-card border border-border rounded-3xl p-5 shadow-sm hover:shadow-soft transition-shadow">
+    <div class="flex items-center justify-between mb-3">
+      <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center"><span
+          class="material-symbols-outlined text-primary">assignment</span></div><span
+        class="text-[10px] font-bold text-muted-foreground">KLAIM</span>
+    </div>
+    <p class="font-display text-3xl font-black text-foreground">{{ s.totals.openClaims }}</p>
+    <p class="text-xs text-muted-foreground mt-1">Dari {{ s.totals.claims }} total klaim</p>
+  </div>
+  <div class="bg-card border border-border rounded-3xl p-5 shadow-sm hover:shadow-soft transition-shadow">
+    <div class="flex items-center justify-between mb-3">
+      <div class="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center"><span
+          class="material-symbols-outlined text-secondary">contact_mail</span></div><span
+        class="text-[10px] font-bold text-muted-foreground">LEADS BARU</span>
+    </div>
+    <p class="font-display text-3xl font-black text-foreground">{{ s.totals.newLeads }}</p>
+    <p class="text-xs text-muted-foreground mt-1">Perlu tindak lanjut</p>
+  </div>
+</div>
+
+<div class="grid xl:grid-cols-3 gap-6 mb-6">
+  <div class="bg-card border border-border rounded-3xl p-6 shadow-sm">
+    <h3 class="font-bold text-foreground mb-4">Klaim per Status</h3>
+    <div class="space-y-3">
+      @for (row of s.claimsByStatus; track row.status) {
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-semibold px-3 py-1 rounded-full" [ngClass]="statusColor(row.status)">{{
+          statusLabels[row.status] || row.status }}</span>
+        <span class="font-display font-black text-foreground">{{ row.count }}</span>
+      </div>
+      }
+    </div>
+  </div>
+
+  <div class="bg-card border border-border rounded-3xl p-6 shadow-sm">
+    <h3 class="font-bold text-foreground mb-4">Polis per Produk</h3>
+    <div class="space-y-3">
+      @for (row of s.policiesByProduct; track row.product_slug) {
+      <div class="flex items-center justify-between gap-4">
+        <span class="text-sm font-semibold text-foreground">{{ row.product_name }}</span>
+        <span class="font-display font-black text-secondary">{{ row.count }}</span>
+      </div>
+      }
+    </div>
+  </div>
+
+  <div class="bg-card border border-border rounded-3xl p-6 shadow-sm">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="font-bold text-foreground">Pembayaran Terbaru</h3>
+      <a routerLink="/admin/payments" class="text-xs font-bold text-secondary hover:underline">Lihat Semua</a>
+    </div>
+    <div class="space-y-3">
+      @for (p of s.recentPayments; track p.id) {
+      <div class="flex items-center justify-between gap-3 border-b border-border last:border-0 pb-3 last:pb-0">
+        <div class="min-w-0">
+          <p class="text-sm font-semibold text-foreground truncate">{{ p.customer_name || p.customer_email || p.order_id
+            }}</p>
+          <p class="text-xs text-muted-foreground truncate">{{ p.product_name }} · {{ money(p.amount) }}</p>
+        </div>
+        <span class="text-[10px] font-bold px-2.5 py-1 rounded-full uppercase" [ngClass]="statusColor(p.status)">{{
+          p.status }}</span>
+      </div>
+      }
+      @if (!s.recentPayments.length) { <p class="text-sm text-muted-foreground">Belum ada transaksi.</p> }
+    </div>
+  </div>
+</div>
+
+<div class="grid lg:grid-cols-2 gap-6">
+  <div class="bg-card border border-border rounded-3xl p-6 shadow-sm">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="font-bold text-foreground">Klaim Terbaru</h3><a routerLink="/admin/claims"
+        class="text-xs font-bold text-secondary hover:underline">Lihat Semua</a>
+    </div>
+    <div class="space-y-3">
+      @for (c of s.recentClaims; track c.id) {
+      <div class="flex items-center justify-between border-b border-border last:border-0 pb-3 last:pb-0">
+        <div>
+          <p class="text-sm font-semibold text-foreground">{{ c.full_name }}</p>
+          <p class="text-xs text-muted-foreground">{{ c.claim_type }}</p>
+        </div>
+        <span class="text-xs font-bold px-2.5 py-1 rounded-full" [ngClass]="statusColor(c.status)">{{
+          statusLabels[c.status] || c.status }}</span>
+      </div>
+      }
+    </div>
+  </div>
+
+  <div class="bg-card border border-border rounded-3xl p-6 shadow-sm">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="font-bold text-foreground">Leads Terbaru</h3><a routerLink="/admin/leads"
+        class="text-xs font-bold text-secondary hover:underline">Lihat Semua</a>
+    </div>
+    <div class="space-y-3">
+      @for (l of s.recentLeads; track l.id) {
+      <div class="flex items-center justify-between border-b border-border last:border-0 pb-3 last:pb-0">
+        <div>
+          <p class="text-sm font-semibold text-foreground">{{ l.name }}</p>
+          <p class="text-xs text-muted-foreground">{{ l.subject }}</p>
+        </div>
+        <span class="text-xs font-bold px-2.5 py-1 rounded-full" [ngClass]="statusColor(l.status)">{{
+          statusLabels[l.status] || l.status }}</span>
+      </div>
+      }
+    </div>
+  </div>
+</div>
+} @else if (loading()) {
+<div class="flex items-center justify-center py-24 text-muted-foreground"><span
+    class="material-symbols-outlined animate-spin text-3xl">progress_activity</span></div>
+} @else if (error()) {
+<div class="bg-primary/10 text-primary rounded-2xl p-5 text-sm">{{ error() }}</div>
+}

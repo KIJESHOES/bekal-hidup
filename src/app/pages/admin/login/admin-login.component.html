@@ -1,0 +1,56 @@
+<section
+  class="min-h-screen bg-gradient-to-br from-[#f7f9fc] via-white to-[#eaf4fb] flex items-center justify-center p-5">
+  <div class="w-full max-w-[440px]">
+    <div class="mb-7 text-center">
+      <img src="assets/images/logo.jpg" alt="Panin Dai-ichi Life" class="h-10 w-auto object-contain mx-auto mb-5" />
+      <p class="text-xs font-bold tracking-[0.2em] uppercase text-secondary mb-2">Portal Internal</p>
+    </div>
+
+    <div class="bg-white border border-border rounded-3xl p-7 sm:p-8 shadow-[0_20px_60px_rgba(13,71,112,0.10)]">
+      @if (errorMessage()) {
+      <div class="mb-5 flex items-start gap-2 rounded-xl bg-primary/10 text-primary p-3 text-sm">
+        <span class="material-symbols-outlined text-base">error</span>
+        <span>{{ errorMessage() }}</span>
+      </div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4">
+        <div class="space-y-1.5">
+          <label for="admin-email" class="text-xs font-bold text-foreground/70">Email Administrator</label>
+          <div class="relative">
+            <span
+              class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground text-lg">mail</span>
+            <input id="admin-email" type="email" formControlName="email" autocomplete="username"
+              placeholder="admin@bekalhidup.co.id"
+              class="w-full pl-11 pr-4 py-3.5 rounded-xl border bg-input-background outline-none text-sm focus:ring-2 focus:ring-secondary/30 focus:border-secondary"
+              [class.border-primary]="isInvalid('email')" [class.border-border]="!isInvalid('email')" />
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="admin-password" class="text-xs font-bold text-foreground/70">Password</label>
+          <div class="relative">
+            <span
+              class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground text-lg">lock</span>
+            <input id="admin-password" type="password" formControlName="password" autocomplete="current-password"
+              placeholder="Masukkan password"
+              class="w-full pl-11 pr-4 py-3.5 rounded-xl border bg-input-background outline-none text-sm focus:ring-2 focus:ring-secondary/30 focus:border-secondary"
+              [class.border-primary]="isInvalid('password')" [class.border-border]="!isInvalid('password')" />
+          </div>
+        </div>
+
+        <button type="submit" [disabled]="loading()"
+          class="w-full mt-2 bg-secondary text-white font-bold py-3.5 rounded-xl hover:bg-[#005793] transition-colors disabled:opacity-60 flex items-center justify-center gap-2">
+          @if (loading()) {
+          <span class="material-symbols-outlined animate-spin text-lg">progress_activity</span>
+          }
+          Masuk
+        </button>
+      </form>
+
+      <div class="mt-6 pt-5 border-t border-border text-center">
+        <p class="text-xs text-muted-foreground">Portal ini tidak ditampilkan pada navigasi situs nasabah.</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+@if (!adminRoute()) {
+  <app-navbar></app-navbar>
+}
+<main class="min-h-screen bg-background text-foreground">
+  <router-outlet></router-outlet>
+</main>
+@if (!adminRoute()) {
+  <app-footer></app-footer>
+}

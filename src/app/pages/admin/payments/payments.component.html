@@ -1,0 +1,72 @@
+<div class="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+  <div>
+    <h1 class="font-display text-2xl font-black text-foreground">Pembayaran</h1>
+    <p class="text-muted-foreground text-sm">Pantau order Midtrans dan status penerbitan polis.</p>
+  </div>
+  <div class="flex gap-2">
+    <select [(ngModel)]="status" (change)="load()" class="rounded-xl border border-border bg-white px-4 py-2.5 text-sm text-foreground outline-none focus:ring-2 focus:ring-secondary/20">
+      <option value="">Semua status</option>
+      <option value="paid">Paid</option>
+      <option value="pending">Pending</option>
+      <option value="challenge">Challenge</option>
+      <option value="failed">Failed</option>
+      <option value="expired">Expired</option>
+      <option value="cancelled">Cancelled</option>
+    </select>
+    <button (click)="load()" class="rounded-xl bg-secondary text-white px-4 py-2.5 text-sm font-bold">Refresh</button>
+  </div>
+</div>
+
+@if (loading()) {
+  <div class="flex justify-center py-20 text-muted-foreground"><span class="material-symbols-outlined animate-spin text-3xl">progress_activity</span></div>
+} @else if (error()) {
+  <div class="rounded-2xl bg-primary/10 text-primary p-4 text-sm">{{ error() }}</div>
+} @else {
+  <div class="bg-card border border-border rounded-3xl shadow-sm overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm min-w-[980px]">
+        <thead class="bg-muted/60 border-b border-border">
+          <tr>
+            <th class="text-left px-5 py-4 font-bold text-foreground">Order ID</th>
+            <th class="text-left px-5 py-4 font-bold text-foreground">Nasabah</th>
+            <th class="text-left px-5 py-4 font-bold text-foreground">Produk</th>
+            <th class="text-left px-5 py-4 font-bold text-foreground">Tujuan</th>
+            <th class="text-right px-5 py-4 font-bold text-foreground">Total</th>
+            <th class="text-left px-5 py-4 font-bold text-foreground">Metode</th>
+            <th class="text-left px-5 py-4 font-bold text-foreground">Status</th>
+            <th class="text-left px-5 py-4 font-bold text-foreground">Polis</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (o of orders(); track o.id) {
+            <tr class="border-b border-border last:border-0 hover:bg-muted/30">
+              <td class="px-5 py-4">
+                <p class="font-mono text-xs font-bold text-foreground">{{ o.orderId }}</p>
+                <p class="text-[11px] text-muted-foreground mt-1">{{ o.createdAt | date:'dd MMM yyyy HH:mm' }}</p>
+              </td>
+              <td class="px-5 py-4">
+                <p class="font-semibold text-foreground">{{ o.customerName || o.insuredName }}</p>
+                <p class="text-xs text-muted-foreground">{{ o.customerEmail || o.insuredEmail }}</p>
+              </td>
+              <td class="px-5 py-4 font-semibold text-foreground">{{ o.productName }}</td>
+              <td class="px-5 py-4 text-muted-foreground">{{ o.destination }}</td>
+              <td class="px-5 py-4 text-right font-display font-black text-foreground">{{ money(o.amount) }}</td>
+              <td class="px-5 py-4 text-muted-foreground">{{ o.paymentType || '—' }}</td>
+              <td class="px-5 py-4"><span class="px-3 py-1 rounded-full text-xs font-bold uppercase" [ngClass]="statusClass(o.status)">{{ o.status }}</span></td>
+              <td class="px-5 py-4">
+                @if (o.policyId) {
+                  <span class="inline-flex items-center gap-1 text-green-700 text-xs font-bold"><span class="material-symbols-outlined text-sm">verified</span>Terbit</span>
+                } @else {
+                  <span class="text-xs text-muted-foreground">Belum terbit</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (!orders().length) {
+      <div class="py-16 text-center text-sm text-muted-foreground">Belum ada transaksi untuk filter ini.</div>
+    }
+  </div>
+}

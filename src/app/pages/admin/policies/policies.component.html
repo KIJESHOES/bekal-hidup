@@ -1,0 +1,58 @@
+<div class="mb-6">
+  <h1 class="font-display text-2xl font-black text-foreground">Polis</h1>
+  <p class="text-muted-foreground text-sm">Semua polis yang dibeli oleh nasabah.</p>
+</div>
+
+<div class="bg-card border border-border rounded-3xl shadow-sm overflow-hidden">
+  @if (loading()) {
+    <div class="flex items-center justify-center py-16 text-muted-foreground">
+      <span class="material-symbols-outlined animate-spin text-2xl">progress_activity</span>
+    </div>
+  } @else {
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-border bg-muted/40">
+            <th class="text-left px-5 py-3 font-bold text-foreground">Nasabah</th>
+            <th class="text-left px-5 py-3 font-bold text-foreground">Produk</th>
+            <th class="text-left px-5 py-3 font-bold text-foreground">Harga</th>
+            <th class="text-left px-5 py-3 font-bold text-foreground">Tujuan</th>
+            <th class="text-left px-5 py-3 font-bold text-foreground">Dibeli</th>
+            <th class="text-center px-5 py-3 font-bold text-foreground">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of policies(); track p.id; let i = $index) {
+            <tr class="border-b border-border last:border-0" [ngClass]="i % 2 === 0 ? '' : 'bg-muted/20'">
+              <td class="px-5 py-3">
+                <p class="font-semibold text-foreground">{{ p.customer_name }}</p>
+                <p class="text-xs text-muted-foreground">{{ p.customer_email }}</p>
+              </td>
+              <td class="px-5 py-3 text-foreground">{{ p.product_name }}</td>
+              <td class="px-5 py-3 text-foreground font-semibold">{{ p.price_paid }}</td>
+              <td class="px-5 py-3 text-muted-foreground">{{ p.destination || '—' }}</td>
+              <td class="px-5 py-3 text-muted-foreground">{{ p.created_at | date: 'd MMM y' }}</td>
+              <td class="px-5 py-3 text-center">
+                <select
+                  class="text-xs font-semibold border border-border rounded-lg px-2 py-1.5 bg-input-background outline-none focus:ring-2 focus:ring-secondary"
+                  [ngModel]="p.status"
+                  (ngModelChange)="updateStatus(p, $event)"
+                  [disabled]="updatingId() === p.id"
+                >
+                  @for (s of statusOptions; track s) {
+                    <option [value]="s">{{ statusLabels[s] }}</option>
+                  }
+                </select>
+              </td>
+            </tr>
+          }
+          @if (!policies().length) {
+            <tr>
+              <td colspan="6" class="text-center py-10 text-muted-foreground">Belum ada polis yang dibeli.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

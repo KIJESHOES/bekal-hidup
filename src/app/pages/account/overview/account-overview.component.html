@@ -1,0 +1,88 @@
+<div class="space-y-6">
+  @if (profile(); as p) {
+  <div class="bg-white border border-border rounded-3xl p-6 lg:p-7 shadow-sm">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <div>
+        <p class="text-sm text-muted-foreground">Selamat datang,</p>
+        <h2 class="font-display text-2xl font-black text-foreground mt-1">{{ p.name }}</h2>
+        <p class="text-sm text-muted-foreground mt-2">Data akun digunakan sebagai dasar pengajuan polis.</p>
+      </div>
+      <div class="rounded-2xl px-4 py-3 border" [ngClass]="p.profileComplete ? 'bg-green-50 border-green-200' : 'bg-amber-50 border-amber-200'">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined" [ngClass]="p.profileComplete ? 'text-green-700' : 'text-amber-700'">
+            {{ p.profileComplete ? 'verified' : 'warning' }}
+          </span>
+          <div>
+            <p class="text-sm font-bold" [ngClass]="p.profileComplete ? 'text-green-800' : 'text-amber-800'">
+              {{ p.profileComplete ? 'Data nasabah lengkap' : 'Data nasabah belum lengkap' }}
+            </p>
+            <p class="text-xs" [ngClass]="p.profileComplete ? 'text-green-700' : 'text-amber-700'">
+              {{ p.profileComplete ? 'Anda dapat melanjutkan pengajuan polis.' : 'Lengkapi profil sebelum membeli polis.' }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    @if (!p.profileComplete) {
+    <div class="mt-5 bg-muted rounded-2xl p-4">
+      <p class="text-xs font-bold text-foreground mb-2">Data yang masih perlu dilengkapi</p>
+      <div class="flex flex-wrap gap-2">
+        @for (item of p.missingFields; track item) {
+        <span class="text-xs bg-white border border-border rounded-full px-3 py-1.5 text-muted-foreground">{{ item }}</span>
+        }
+      </div>
+      <a routerLink="/akun/profil" class="inline-flex mt-4 items-center gap-1 text-sm font-bold text-secondary">
+        Lengkapi profil <span class="material-symbols-outlined text-base">arrow_forward</span>
+      </a>
+    </div>
+    }
+  </div>
+  }
+
+  <div class="grid md:grid-cols-3 gap-4">
+    <a routerLink="/akun/profil" class="bg-white border border-border rounded-2xl p-5 hover:border-secondary/30 hover:shadow-sm transition-all">
+      <span class="material-symbols-outlined text-secondary">person</span>
+      <h3 class="font-bold text-foreground mt-3">Profil Nasabah</h3>
+      <p class="text-sm text-muted-foreground mt-1">Perbarui data diri dan ahli waris.</p>
+    </a>
+    <a routerLink="/akun/polis" class="bg-white border border-border rounded-2xl p-5 hover:border-secondary/30 hover:shadow-sm transition-all">
+      <span class="material-symbols-outlined text-secondary">description</span>
+      <h3 class="font-bold text-foreground mt-3">Polis Saya</h3>
+      <p class="text-sm text-muted-foreground mt-1">Lihat riwayat polis yang sudah diterbitkan.</p>
+    </a>
+    <a routerLink="/produk" class="bg-white border border-border rounded-2xl p-5 hover:border-secondary/30 hover:shadow-sm transition-all">
+      <span class="material-symbols-outlined text-secondary">shield</span>
+      <h3 class="font-bold text-foreground mt-3">Bekal Proteksi</h3>
+      <p class="text-sm text-muted-foreground mt-1">Pilih produk yang ingin diajukan.</p>
+    </a>
+  </div>
+
+  <div class="bg-white border border-border rounded-3xl shadow-sm overflow-hidden">
+    <div class="px-6 py-5 border-b border-border flex items-center justify-between gap-4">
+      <div>
+        <h3 class="font-bold text-foreground">Polis terbaru</h3>
+        <p class="text-xs text-muted-foreground mt-1">Riwayat polis pada akun ini.</p>
+      </div>
+      <a routerLink="/akun/polis" class="text-sm font-bold text-secondary">Lihat semua</a>
+    </div>
+
+    @if (policies().length) {
+    <div class="divide-y divide-border">
+      @for (policy of policies(); track policy.id) {
+      <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <p class="font-semibold text-foreground">{{ policy.product_name }}</p>
+          <p class="text-xs text-muted-foreground mt-1">{{ policy.policy_number || policy.id }}</p>
+        </div>
+        <span class="text-xs font-bold rounded-full px-3 py-1.5 bg-secondary/10 text-secondary self-start sm:self-auto">
+          {{ statusLabel(policy.status) }}
+        </span>
+      </div>
+      }
+    </div>
+    } @else {
+    <div class="px-6 py-10 text-center text-sm text-muted-foreground">Belum ada polis pada akun ini.</div>
+    }
+  </div>
+</div>

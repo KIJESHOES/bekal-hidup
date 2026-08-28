@@ -1,0 +1,72 @@
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+  <div>
+    <h1 class="font-display text-2xl font-black text-foreground">Klaim</h1>
+    <p class="text-muted-foreground text-sm">Kelola dan proses pengajuan klaim nasabah.</p>
+  </div>
+  <select
+    class="px-4 py-2.5 border border-border rounded-xl text-sm bg-input-background outline-none focus:ring-2 focus:ring-secondary"
+    [ngModel]="statusFilter()"
+    (ngModelChange)="onFilterChange($event)"
+  >
+    <option value="">Semua Status</option>
+    @for (s of statusOptions; track s) {
+      <option [value]="s">{{ statusLabels[s] }}</option>
+    }
+  </select>
+</div>
+
+<div class="bg-card border border-border rounded-3xl shadow-sm overflow-hidden">
+  @if (loading()) {
+    <div class="flex items-center justify-center py-16 text-muted-foreground">
+      <span class="material-symbols-outlined animate-spin text-2xl">progress_activity</span>
+    </div>
+  } @else {
+    <div class="divide-y divide-border">
+      @for (claim of claims(); track claim.id) {
+        <div class="p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <button class="flex items-start gap-3 text-left flex-1 min-w-0" (click)="toggleExpand(claim.id)">
+              <span class="material-symbols-outlined text-muted-foreground text-lg mt-0.5 transition-transform" [class.rotate-90]="expandedId() === claim.id"
+                >chevron_right</span
+              >
+              <div class="min-w-0">
+                <p class="font-semibold text-foreground">{{ claim.full_name }} <span class="text-muted-foreground font-normal">· {{ claim.policy_number }}</span></p>
+                <p class="text-xs text-muted-foreground">{{ claim.claim_type }} &middot; {{ claim.incident_date | date: 'd MMM y' }}</p>
+              </div>
+            </button>
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <span class="text-xs font-bold px-3 py-1 rounded-full" [ngClass]="statusColor(claim.status)">{{ statusLabels[claim.status] }}</span>
+              <select
+                class="text-xs font-semibold border border-border rounded-lg px-2 py-1.5 bg-input-background outline-none focus:ring-2 focus:ring-secondary"
+                [ngModel]="claim.status"
+                (ngModelChange)="updateStatus(claim, $event)"
+                [disabled]="updatingId() === claim.id"
+              >
+                @for (s of statusOptions; track s) {
+                  <option [value]="s">{{ statusLabels[s] }}</option>
+                }
+              </select>
+            </div>
+          </div>
+
+          @if (expandedId() === claim.id) {
+            <div class="mt-4 ml-7 bg-muted/40 rounded-2xl p-4 grid sm:grid-cols-2 gap-3 text-sm">
+              <div><span class="text-muted-foreground">Email:</span> <span class="font-medium text-foreground">{{ claim.email }}</span></div>
+              <div><span class="text-muted-foreground">Telepon:</span> <span class="font-medium text-foreground">{{ claim.phone }}</span></div>
+              <div class="sm:col-span-2">
+                <span class="text-muted-foreground block mb-1">Kronologi:</span>
+                <p class="text-foreground leading-relaxed">{{ claim.description }}</p>
+              </div>
+              <div class="sm:col-span-2 text-xs text-muted-foreground">
+                Diajukan {{ claim.created_at | date: 'd MMM y, HH:mm' }} &middot; Terakhir diperbarui {{ claim.updated_at | date: 'd MMM y, HH:mm' }}
+              </div>
+            </div>
+          }
+        </div>
+      }
+      @if (!claims().length) {
+        <div class="text-center py-16 text-muted-foreground">Tidak ada klaim untuk status ini.</div>
+      }
+    </div>
+  }
+</div>

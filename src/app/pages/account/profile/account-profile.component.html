@@ -1,0 +1,159 @@
+<div class="bg-white border border-border rounded-3xl p-6 lg:p-8 shadow-sm">
+  <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-7">
+    <div>
+      <h2 class="font-display text-2xl font-black text-foreground">Profil Nasabah</h2>
+      <p class="text-sm text-muted-foreground mt-1">Lengkapi data ini sebelum mengajukan pembelian polis.</p>
+    </div>
+    <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-accent/30 text-foreground px-3 py-2 rounded-full self-start">
+      <span class="material-symbols-outlined text-sm">verified_user</span> Data pengajuan polis
+    </span>
+  </div>
+
+  @if (notice) {
+  <div class="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 flex gap-3">
+    <span class="material-symbols-outlined">info</span>
+    <span>{{ notice }}</span>
+  </div>
+  }
+
+  @if (message()) {
+  <div class="mb-6 rounded-2xl border border-green-200 bg-green-50 p-4 text-sm text-green-800">{{ message() }}</div>
+  }
+  @if (error()) {
+  <div class="mb-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{{ error() }}</div>
+  }
+
+  @if (loading()) {
+  <div class="py-14 text-center text-muted-foreground">Memuat data...</div>
+  } @else {
+  <form [formGroup]="form" (ngSubmit)="save()" class="space-y-8">
+    <section>
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-9 h-9 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center">
+          <span class="material-symbols-outlined">person</span>
+        </div>
+        <div>
+          <h3 class="font-bold text-foreground">Informasi Nasabah</h3>
+          <p class="text-xs text-muted-foreground">Gunakan data yang sesuai dengan identitas.</p>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="label" for="name">Nama lengkap</label>
+          <input id="name" formControlName="name" class="field" [class.field-error]="isInvalid('name')" />
+        </div>
+        <div>
+          <label class="label" for="email">Email</label>
+          <input id="email" formControlName="email" class="field bg-muted" />
+        </div>
+        <div>
+          <label class="label" for="phone">Nomor handphone</label>
+          <input id="phone" formControlName="phone" class="field" placeholder="08xxxxxxxxxx" [class.field-error]="isInvalid('phone')" />
+        </div>
+        <div>
+          <label class="label" for="identityNumber">Nomor identitas (NIK/Paspor)</label>
+          <input id="identityNumber" formControlName="identityNumber" class="field" [class.field-error]="isInvalid('identityNumber')" />
+        </div>
+        <div>
+          <label class="label" for="gender">Jenis kelamin</label>
+          <select id="gender" formControlName="gender" class="field" [class.field-error]="isInvalid('gender')">
+            <option value="">Pilih jenis kelamin</option>
+            <option value="male">Laki-laki</option>
+            <option value="female">Perempuan</option>
+          </select>
+        </div>
+        <div>
+          <label class="label" for="birthDate">Tanggal lahir</label>
+          <input id="birthDate" type="date" formControlName="birthDate" class="field" [class.field-error]="isInvalid('birthDate')" />
+        </div>
+        <div>
+          <label class="label" for="maritalStatus">Status pernikahan</label>
+          <select id="maritalStatus" formControlName="maritalStatus" class="field" [class.field-error]="isInvalid('maritalStatus')">
+            <option value="">Pilih status</option>
+            <option value="single">Belum menikah</option>
+            <option value="married">Menikah</option>
+            <option value="divorced">Cerai</option>
+            <option value="widowed">Duda/Janda</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="label" for="address">Alamat</label>
+          <textarea id="address" rows="3" formControlName="address" class="field resize-none" [class.field-error]="isInvalid('address')"></textarea>
+        </div>
+        <div>
+          <label class="label" for="city">Kota</label>
+          <input id="city" formControlName="city" class="field" [class.field-error]="isInvalid('city')" />
+        </div>
+        <div>
+          <label class="label" for="postalCode">Kode pos</label>
+          <input id="postalCode" formControlName="postalCode" class="field" [class.field-error]="isInvalid('postalCode')" />
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-border pt-8">
+      <div class="flex items-center justify-between gap-4 mb-5">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-accent/30 text-foreground flex items-center justify-center">
+            <span class="material-symbols-outlined">family_restroom</span>
+          </div>
+          <div>
+            <h3 class="font-bold text-foreground">Ahli Waris</h3>
+            <p class="text-xs text-muted-foreground">Minimal satu ahli waris untuk melengkapi profil.</p>
+          </div>
+        </div>
+        <button type="button" (click)="addBeneficiary()" class="text-sm font-bold text-secondary">+ Tambah</button>
+      </div>
+
+      <div formArrayName="beneficiaries" class="space-y-4">
+        @for (beneficiary of beneficiaries.controls; track $index; let i = $index) {
+        <div [formGroupName]="i" class="rounded-2xl border border-border bg-muted/30 p-5">
+          <div class="flex items-center justify-between mb-4">
+            <p class="text-sm font-bold text-foreground">Ahli Waris {{ i + 1 }}</p>
+            @if (beneficiaries.length > 1) {
+            <button type="button" (click)="removeBeneficiary(i)" class="text-xs font-bold text-primary">Hapus</button>
+            }
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="label">Nama lengkap</label>
+              <input formControlName="name" class="field" />
+            </div>
+            <div>
+              <label class="label">Hubungan</label>
+              <input formControlName="relationship" class="field" placeholder="Contoh: Pasangan / Orang tua" />
+            </div>
+            <div>
+              <label class="label">Jenis kelamin</label>
+              <select formControlName="gender" class="field">
+                <option value="">Pilih</option>
+                <option value="male">Laki-laki</option>
+                <option value="female">Perempuan</option>
+              </select>
+            </div>
+            <div>
+              <label class="label">Tanggal lahir</label>
+              <input type="date" formControlName="birthDate" class="field" />
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+    </section>
+
+    <label class="flex items-start gap-3 rounded-2xl border border-border p-4 cursor-pointer">
+      <input type="checkbox" formControlName="consentMarketing" class="mt-1 accent-[#0B6FA4]" />
+      <span class="text-sm text-muted-foreground">Saya bersedia menerima informasi atau penawaran lebih lanjut dari Panin Dai-ichi Life (Bekal Hidup).</span>
+    </label>
+
+    <div class="flex justify-end border-t border-border pt-6">
+      <button type="submit" [disabled]="saving()"
+        class="bg-secondary text-white font-bold px-7 py-3.5 rounded-2xl hover:opacity-90 disabled:opacity-60 inline-flex items-center gap-2">
+        @if (saving()) { <span class="material-symbols-outlined animate-spin text-lg">progress_activity</span> }
+        Simpan Data
+      </button>
+    </div>
+  </form>
+  }
+</div>

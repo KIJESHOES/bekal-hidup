@@ -1,0 +1,91 @@
+<section class="bg-secondary py-16 relative overflow-hidden">
+  <div class="absolute top-0 right-0 w-72 h-72 bg-accent rounded-bl-[100px] opacity-20"></div>
+  <div class="relative max-w-container-max mx-auto px-5 text-center">
+    <span class="inline-block bg-accent text-navy text-xs font-bold px-4 py-1.5 rounded-full mb-4">TENTANG KAMI</span>
+    <h1 class="font-display text-4xl lg:text-5xl font-black text-white leading-tight">
+      Bagian dari<span class="text-accent"> Panin Dai-ichi Life</span>
+    </h1>
+    <p class="text-white/80 mt-4 max-w-xl mx-auto">
+      Hadir untuk menemani setiap langkah perjalanan Anda dengan rasa aman.
+    </p>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="max-w-container-max mx-auto px-5 py-24">
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+    @for (stat of stats; track stat.label) {
+    <div class="bg-card border border-border rounded-3xl p-md text-center shadow-sm">
+      <p class="font-display text-3xl font-black text-primary">{{ stat.value }}</p>
+      <p class="text-sm text-muted-foreground mt-1">{{ stat.label }}</p>
+    </div>
+    }
+  </div>
+</section>
+
+<!-- Story -->
+<section class="bg-muted py-24">
+  <div class="max-w-container-max mx-auto px-5 grid lg:grid-cols-2 gap-lg items-center">
+    <div class="space-y-md">
+      <span class="inline-block bg-accent text-navy text-xs font-bold px-4 py-1.5 rounded-full">CERITA KAMI</span>
+      <h2 class="font-display text-3xl font-black text-foreground">Melindungi Perjalanan Sejak 1974</h2>
+      <p class="text-muted-foreground leading-relaxed">
+        Panin Dai-ichi Life adalah perusahaan asuransi jiwa nasional yang berkembang bersama
+        kemitraan strategis dengan Dai-ichi Life Jepang. Bekal Hidup lahir dari komitmen kami
+        untuk menghadirkan perlindungan perjalanan yang relevan dengan gaya hidup masyarakat
+        Indonesia masa kini: cepat diakses, mudah dipahami, dan siap diandalkan saat
+        dibutuhkan.
+      </p>
+      <p class="text-muted-foreground leading-relaxed">
+        Dari perjalanan dinas singkat hingga liburan keluarga ke luar negeri, kami percaya
+        setiap perjalanan berhak mendapat bekal perlindungan yang tepat.
+      </p>
+      <div class="flex gap-3 pt-sm">
+        @for (badge of badges; track badge) {
+        <div class="bg-navy text-white/80 text-xs font-bold px-3 py-1.5 rounded-lg">{{ badge }}</div>
+        }
+      </div>
+    </div>
+    <div class="rounded-3xl overflow-hidden h-72 shadow-lg">
+      <img class="w-full h-full object-cover" src="assets/images/banner-produk.jpg"
+        alt="Produk asuransi perjalanan Panin Dai-ichi Life" />
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="max-w-container-max mx-auto px-5 py-24">
+  <div class="text-center mb-lg">
+    <span class="inline-block bg-accent text-navy text-xs font-bold px-4 py-1.5 rounded-full mb-4">NILAI KAMI</span>
+    <h2 class="font-display text-4xl font-black text-foreground">Yang Kami Pegang Teguh</h2>
+  </div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-md">
+    @for (value of values; track value.title) {
+    <div
+      class="bg-card border border-border rounded-3xl p-md text-center space-y-sm shadow-sm hover:shadow-lg transition-shadow">
+      <span class="material-symbols-outlined text-4xl text-secondary">{{ value.icon }}</span>
+      <p class="font-bold text-foreground">{{ value.title }}</p>
+      <p class="text-sm text-muted-foreground">{{ value.desc }}</p>
+    </div>
+    }
+  </div>
+</section>
+
+<!-- Milestones -->
+<section class="bg-navy text-white py-24">
+  <div class="max-w-container-max mx-auto px-5">
+    <div class="text-center mb-lg">
+      <span class="inline-block bg-accent text-navy text-xs font-bold px-4 py-1.5 rounded-full mb-4">PERJALANAN
+        KAMI</span>
+      <h2 class="font-display text-4xl font-black">Linimasa Panin Dai-ichi Life</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-md">
+      @for (m of milestones; track m.year) {
+      <div class="bg-white/5 border border-white/10 rounded-3xl p-md text-center">
+        <p class="font-display text-2xl font-black text-accent">{{ m.year }}</p>
+        <p class="text-sm text-white/70 mt-1">{{ m.desc }}</p>
+      </div>
+      }
+    </div>
+  </div>
+</section>
