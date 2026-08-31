@@ -183,7 +183,7 @@ export class CheckoutComponent {
 
           if (response.demoMode) {
             this.paymentReady.set(true);
-            this.message.set('Order sandbox dibuat. Pilih metode pembayaran lalu jalankan simulasi.');
+            this.message.set('Order dibuat. Pilih metode pembayaran lalu jalankan simulasi.');
             return;
           }
 

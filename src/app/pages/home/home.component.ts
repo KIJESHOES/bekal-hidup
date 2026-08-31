@@ -18,9 +18,9 @@ export class HomeComponent {
   products: Product[] = this.productsService.getAll();
 
   heroStats = [
-    { val: '4', label: 'Pilihan Bekal Proteksi' },
-    { val: '1 Akun', label: 'Profil & Riwayat Polis' },
-    { val: 'Sandbox', label: 'Pembayaran untuk Demo' },
+    { val: '4', label: 'Pilihan Produk Proteksi' },
+    { val: 'Online', label: 'Proses Pembelian Praktis' },
+    { val: 'Fleksibel', label: 'Proteksi Sesuai Kebutuhan' },
   ];
 
   bannerItems = [
@@ -34,7 +34,7 @@ export class HomeComponent {
     { icon: 'person', title: 'Profil Nasabah', desc: 'Data diri dan ahli waris dapat dilengkapi dan diperbarui melalui akun nasabah.' },
     { icon: 'health_and_safety', title: 'Pernyataan Kesehatan', desc: 'Pernyataan kesehatan ditampilkan sebelum pengajuan dapat dilanjutkan.' },
     { icon: 'fact_check', title: 'Manfaat & Pengecualian', desc: 'Ringkasan manfaat, pengecualian, dan ketentuan dibaca sebelum persetujuan.' },
-    { icon: 'payments', title: 'Pembayaran Sandbox', desc: 'Mode demo dapat mensimulasikan transaksi berhasil, pending, atau gagal tanpa uang asli.' },
+    { icon: 'payments', title: 'Demo Pembayaran', desc: 'Demo dapat mensimulasikan transaksi berhasil, pending, atau gagal tanpa uang asli.' },
     { icon: 'description', title: 'Riwayat Polis', desc: 'Polis yang diterbitkan tercatat pada akun nasabah setelah pembayaran berhasil.' },
     { icon: 'admin_panel_settings', title: 'CRM Admin', desc: 'Admin mengelola nasabah, polis, pembayaran, klaim, dan leads melalui portal terpisah.' },
   ];
