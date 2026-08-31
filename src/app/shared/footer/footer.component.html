@@ -3,16 +3,17 @@
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
       <div>
         <div class="mb-5">
-          <img src="assets/images/logo.jpg" alt="Panin Dai-ichi Life" class="h-9 w-auto object-contain" />
+          <img src="assets/images/placeholder" alt="Panin Dai-ichi Life" class="h-9 w-auto object-contain" />
         </div>
         <p class="text-muted-foreground text-sm leading-relaxed">
           Informasi Bekal Proteksi dan layanan akun nasabah Panin Dai-ichi Life.
         </p>
         <div class="flex flex-wrap gap-2 mt-5">
           @for (badge of badges; track badge) {
-            <div class="bg-secondary/5 text-secondary text-xs font-bold px-3 py-1.5 rounded-lg border border-secondary/10">
-              {{ badge }}
-            </div>
+          <div
+            class="bg-secondary/5 text-secondary text-xs font-bold px-3 py-1.5 rounded-lg border border-secondary/10">
+            {{ badge }}
+          </div>
           }
         </div>
       </div>
@@ -21,7 +22,7 @@
         <h4 class="font-bold text-foreground mb-4">Produk Perjalanan</h4>
         <ul class="space-y-2.5 text-sm text-muted-foreground">
           @for (item of productLinks; track item) {
-            <li><a routerLink="/produk" class="hover:text-secondary transition-colors">{{ item }}</a></li>
+          <li><a routerLink="/produk" class="hover:text-secondary transition-colors">{{ item }}</a></li>
           }
         </ul>
       </div>
@@ -30,7 +31,7 @@
         <h4 class="font-bold text-foreground mb-4">Perusahaan</h4>
         <ul class="space-y-2.5 text-sm text-muted-foreground">
           @for (item of companyLinks; track item) {
-            <li><a routerLink="/tentang" class="hover:text-secondary transition-colors">{{ item }}</a></li>
+          <li><a routerLink="/tentang" class="hover:text-secondary transition-colors">{{ item }}</a></li>
           }
         </ul>
       </div>
@@ -39,7 +40,7 @@
         <h4 class="font-bold text-foreground mb-4">Bantuan</h4>
         <ul class="space-y-2.5 text-sm text-muted-foreground">
           @for (item of helpLinks; track item) {
-            <li><a routerLink="/klaim" class="hover:text-secondary transition-colors">{{ item }}</a></li>
+          <li><a routerLink="/klaim" class="hover:text-secondary transition-colors">{{ item }}</a></li>
           }
         </ul>
         <div class="mt-6 space-y-2 text-sm">
@@ -53,7 +54,8 @@
       </div>
     </div>
 
-    <div class="border-t border-border pt-7 flex flex-col sm:flex-row justify-between gap-3 text-xs text-muted-foreground">
+    <div
+      class="border-t border-border pt-7 flex flex-col sm:flex-row justify-between gap-3 text-xs text-muted-foreground">
       <p>&copy; {{ year }} PT Panin Dai-ichi Life Insurance. Seluruh hak cipta dilindungi.</p>
       <p>Terdaftar dan diawasi oleh Otoritas Jasa Keuangan (OJK)</p>
     </div>
