@@ -9,8 +9,9 @@
     @if (product(); as p) {
     <div class="mb-8">
       <div class="flex flex-wrap items-center gap-2 mb-3">
-        <span class="text-xs font-bold px-3 py-1.5 rounded-full bg-secondary/10 text-secondary">{{ p.name }} {{ p.variant }}</span>
-        <span class="text-xs font-bold px-3 py-1.5 rounded-full bg-accent/30 text-foreground">Pembayaran Sandbox</span>
+        <span class="text-xs font-bold px-3 py-1.5 rounded-full bg-secondary/10 text-secondary">{{ p.name }} {{
+          p.variant }}</span>
+        <span class="text-xs font-bold px-3 py-1.5 rounded-full bg-accent/30 text-foreground">Demo Pembayaran</span>
       </div>
       <h1 class="font-display text-3xl lg:text-4xl font-black text-foreground">Pengajuan dan Pembelian Polis</h1>
       <p class="text-muted-foreground mt-2 max-w-3xl">
@@ -21,17 +22,20 @@
 
     <div class="grid grid-cols-4 gap-2 sm:gap-3 mb-8">
       @for (item of [
-        { n: 1, label: 'Plan' },
-        { n: 2, label: 'Kesehatan' },
-        { n: 3, label: 'Persetujuan' },
-        { n: 4, label: 'Selesai' }
+      { n: 1, label: 'Plan' },
+      { n: 2, label: 'Kesehatan' },
+      { n: 3, label: 'Persetujuan' },
+      { n: 4, label: 'Selesai' }
       ]; track item.n) {
       <div class="relative">
-        <div class="rounded-2xl border px-3 py-3 sm:px-4" [ngClass]="step() >= item.n ? 'border-secondary bg-secondary/5' : 'border-border bg-white'">
+        <div class="rounded-2xl border px-3 py-3 sm:px-4"
+          [ngClass]="step() >= item.n ? 'border-secondary bg-secondary/5' : 'border-border bg-white'">
           <div class="flex items-center gap-2">
             <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-black"
-              [ngClass]="step() >= item.n ? 'bg-secondary text-white' : 'bg-muted text-muted-foreground'">{{ item.n }}</span>
-            <span class="hidden sm:inline text-xs font-bold" [ngClass]="step() >= item.n ? 'text-secondary' : 'text-muted-foreground'">{{ item.label }}</span>
+              [ngClass]="step() >= item.n ? 'bg-secondary text-white' : 'bg-muted text-muted-foreground'">{{ item.n
+              }}</span>
+            <span class="hidden sm:inline text-xs font-bold"
+              [ngClass]="step() >= item.n ? 'text-secondary' : 'text-muted-foreground'">{{ item.label }}</span>
           </div>
         </div>
       </div>
@@ -54,8 +58,12 @@
       <div class="lg:col-span-3 space-y-6">
         <div class="bg-white border border-border rounded-3xl p-6 lg:p-8 shadow-sm">
           <div class="flex items-center gap-3 mb-6">
-            <div class="w-10 h-10 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center"><span class="material-symbols-outlined">fact_check</span></div>
-            <div><h2 class="font-bold text-foreground">Pilih Plan</h2><p class="text-xs text-muted-foreground">Pilih plan dan tanggal mulai perlindungan.</p></div>
+            <div class="w-10 h-10 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center"><span
+                class="material-symbols-outlined">fact_check</span></div>
+            <div>
+              <h2 class="font-bold text-foreground">Pilih Plan</h2>
+              <p class="text-xs text-muted-foreground">Pilih plan dan tanggal mulai perlindungan.</p>
+            </div>
           </div>
 
           <div class="grid" [ngClass]="(p.plans?.length || 0) > 1 ? 'md:grid-cols-3 gap-4' : 'grid-cols-1'">
@@ -68,7 +76,8 @@
                   <p class="text-xs font-bold text-muted-foreground uppercase tracking-wider">Plan</p>
                   <h3 class="font-display text-xl font-black text-foreground mt-1">{{ plan.name }}</h3>
                 </div>
-                <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center" [ngClass]="planCode() === plan.code ? 'border-secondary' : 'border-border'">
+                <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center"
+                  [ngClass]="planCode() === plan.code ? 'border-secondary' : 'border-border'">
                   @if (planCode() === plan.code) { <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span> }
                 </span>
               </div>
@@ -98,16 +107,38 @@
               <h2 class="font-bold text-foreground">Data Nasabah</h2>
               <p class="text-xs text-muted-foreground mt-1">Data diambil dari profil akun.</p>
             </div>
-            <a routerLink="/akun/profil" [queryParams]="{ next: '/checkout/' + p.slug }" class="text-sm font-bold text-secondary">Ubah data</a>
+            <a routerLink="/akun/profil" [queryParams]="{ next: '/checkout/' + p.slug }"
+              class="text-sm font-bold text-secondary">Ubah data</a>
           </div>
           <div class="grid sm:grid-cols-2 gap-x-8 gap-y-4 text-sm">
-            <div><p class="text-xs text-muted-foreground">Nama</p><p class="font-semibold text-foreground mt-1">{{ prof.name }}</p></div>
-            <div><p class="text-xs text-muted-foreground">Email</p><p class="font-semibold text-foreground mt-1">{{ prof.email }}</p></div>
-            <div><p class="text-xs text-muted-foreground">Nomor handphone</p><p class="font-semibold text-foreground mt-1">{{ prof.phone }}</p></div>
-            <div><p class="text-xs text-muted-foreground">Tanggal lahir</p><p class="font-semibold text-foreground mt-1">{{ formatDate(prof.birthDate) }}</p></div>
-            <div><p class="text-xs text-muted-foreground">Nomor identitas</p><p class="font-semibold text-foreground mt-1">{{ prof.identityNumber }}</p></div>
-            <div><p class="text-xs text-muted-foreground">Kota</p><p class="font-semibold text-foreground mt-1">{{ prof.city }}</p></div>
-            <div class="sm:col-span-2"><p class="text-xs text-muted-foreground">Alamat</p><p class="font-semibold text-foreground mt-1">{{ prof.address }}</p></div>
+            <div>
+              <p class="text-xs text-muted-foreground">Nama</p>
+              <p class="font-semibold text-foreground mt-1">{{ prof.name }}</p>
+            </div>
+            <div>
+              <p class="text-xs text-muted-foreground">Email</p>
+              <p class="font-semibold text-foreground mt-1">{{ prof.email }}</p>
+            </div>
+            <div>
+              <p class="text-xs text-muted-foreground">Nomor handphone</p>
+              <p class="font-semibold text-foreground mt-1">{{ prof.phone }}</p>
+            </div>
+            <div>
+              <p class="text-xs text-muted-foreground">Tanggal lahir</p>
+              <p class="font-semibold text-foreground mt-1">{{ formatDate(prof.birthDate) }}</p>
+            </div>
+            <div>
+              <p class="text-xs text-muted-foreground">Nomor identitas</p>
+              <p class="font-semibold text-foreground mt-1">{{ prof.identityNumber }}</p>
+            </div>
+            <div>
+              <p class="text-xs text-muted-foreground">Kota</p>
+              <p class="font-semibold text-foreground mt-1">{{ prof.city }}</p>
+            </div>
+            <div class="sm:col-span-2">
+              <p class="text-xs text-muted-foreground">Alamat</p>
+              <p class="font-semibold text-foreground mt-1">{{ prof.address }}</p>
+            </div>
           </div>
           <div class="mt-5 rounded-2xl bg-muted/60 p-4">
             <p class="text-xs font-bold text-foreground mb-2">Ahli Waris</p>
@@ -119,7 +150,8 @@
         }
 
         <div class="flex justify-end">
-          <button type="button" (click)="nextFromPlan()" class="bg-secondary text-white font-bold px-7 py-3.5 rounded-2xl inline-flex items-center gap-2">
+          <button type="button" (click)="nextFromPlan()"
+            class="bg-secondary text-white font-bold px-7 py-3.5 rounded-2xl inline-flex items-center gap-2">
             Lanjut <span class="material-symbols-outlined">arrow_forward</span>
           </button>
         </div>
@@ -148,8 +180,12 @@
     <div class="max-w-4xl mx-auto space-y-6">
       <div class="bg-white border border-border rounded-3xl p-6 lg:p-8 shadow-sm">
         <div class="flex items-center gap-3 mb-6">
-          <div class="w-10 h-10 rounded-xl bg-accent/30 text-foreground flex items-center justify-center"><span class="material-symbols-outlined">health_and_safety</span></div>
-          <div><h2 class="font-display text-2xl font-black text-foreground">Pernyataan Kesehatan</h2><p class="text-sm text-muted-foreground mt-1">Jawaban diperlukan untuk melanjutkan pengajuan.</p></div>
+          <div class="w-10 h-10 rounded-xl bg-accent/30 text-foreground flex items-center justify-center"><span
+              class="material-symbols-outlined">health_and_safety</span></div>
+          <div>
+            <h2 class="font-display text-2xl font-black text-foreground">Pernyataan Kesehatan</h2>
+            <p class="text-sm text-muted-foreground mt-1">Jawaban diperlukan untuk melanjutkan pengajuan.</p>
+          </div>
         </div>
 
         <div class="rounded-2xl bg-muted/50 border border-border p-5 text-sm leading-7 text-foreground/80">
@@ -182,7 +218,9 @@
         <ol class="space-y-3">
           @for (item of exclusions; track item; let i = $index) {
           <li class="flex gap-3 text-sm text-foreground/75 leading-relaxed">
-            <span class="w-6 h-6 rounded-full bg-secondary/10 text-secondary text-xs font-black flex items-center justify-center shrink-0">{{ i + 1 }}</span>
+            <span
+              class="w-6 h-6 rounded-full bg-secondary/10 text-secondary text-xs font-black flex items-center justify-center shrink-0">{{
+              i + 1 }}</span>
             <span>{{ item }}</span>
           </li>
           }
@@ -190,9 +228,11 @@
       </div>
 
       <div class="flex justify-between gap-3">
-        <button type="button" (click)="back()" class="border border-border bg-white text-foreground font-bold px-6 py-3 rounded-2xl">Kembali</button>
+        <button type="button" (click)="back()"
+          class="border border-border bg-white text-foreground font-bold px-6 py-3 rounded-2xl">Kembali</button>
         <button type="button" (click)="nextFromHealth()" [disabled]="form.controls.healthDeclaration.value !== 'yes'"
-          class="bg-secondary text-white font-bold px-7 py-3 rounded-2xl disabled:opacity-40">Setuju &amp; Lanjut</button>
+          class="bg-secondary text-white font-bold px-7 py-3 rounded-2xl disabled:opacity-40">Setuju &amp;
+          Lanjut</button>
       </div>
     </div>
     }
@@ -206,17 +246,31 @@
 
           @if (selectedPlan(); as plan) {
           <div class="mt-6 grid sm:grid-cols-2 gap-4">
-            <div class="rounded-2xl bg-muted/50 p-4"><p class="text-xs text-muted-foreground">Produk</p><p class="font-bold text-foreground mt-1">{{ p.name }} {{ p.variant }}</p></div>
-            <div class="rounded-2xl bg-muted/50 p-4"><p class="text-xs text-muted-foreground">Plan</p><p class="font-bold text-foreground mt-1">{{ plan.name }}</p></div>
-            <div class="rounded-2xl bg-muted/50 p-4"><p class="text-xs text-muted-foreground">Tanggal mulai</p><p class="font-bold text-foreground mt-1">{{ formatDate(form.controls.coverageStartDate.value) }}</p></div>
-            <div class="rounded-2xl bg-muted/50 p-4"><p class="text-xs text-muted-foreground">Premi</p><p class="font-bold text-primary mt-1">{{ plan.price }} {{ plan.period }}</p></div>
+            <div class="rounded-2xl bg-muted/50 p-4">
+              <p class="text-xs text-muted-foreground">Produk</p>
+              <p class="font-bold text-foreground mt-1">{{ p.name }} {{ p.variant }}</p>
+            </div>
+            <div class="rounded-2xl bg-muted/50 p-4">
+              <p class="text-xs text-muted-foreground">Plan</p>
+              <p class="font-bold text-foreground mt-1">{{ plan.name }}</p>
+            </div>
+            <div class="rounded-2xl bg-muted/50 p-4">
+              <p class="text-xs text-muted-foreground">Tanggal mulai</p>
+              <p class="font-bold text-foreground mt-1">{{ formatDate(form.controls.coverageStartDate.value) }}</p>
+            </div>
+            <div class="rounded-2xl bg-muted/50 p-4">
+              <p class="text-xs text-muted-foreground">Premi</p>
+              <p class="font-bold text-primary mt-1">{{ plan.price }} {{ plan.period }}</p>
+            </div>
           </div>
 
           <div class="mt-6">
             <p class="text-sm font-bold text-foreground mb-3">Manfaat plan yang dipilih</p>
             <ul class="space-y-2">
               @for (benefit of plan.benefits; track benefit) {
-              <li class="flex items-start gap-2 text-sm text-foreground/75"><span class="material-symbols-outlined text-secondary text-base mt-0.5">check_circle</span>{{ benefit }}</li>
+              <li class="flex items-start gap-2 text-sm text-foreground/75"><span
+                  class="material-symbols-outlined text-secondary text-base mt-0.5">check_circle</span>{{ benefit }}
+              </li>
               }
             </ul>
           </div>
@@ -225,7 +279,8 @@
 
         <div class="bg-white border border-border rounded-3xl p-6 lg:p-8 shadow-sm">
           <h3 class="font-bold text-foreground">Pernyataan Pengajuan Asuransi</h3>
-          <p class="text-xs text-muted-foreground mt-1 mb-5">Ringkasan pernyataan yang Anda setujui pada pengajuan ini.</p>
+          <p class="text-xs text-muted-foreground mt-1 mb-5">Ringkasan pernyataan yang Anda setujui pada pengajuan ini.
+          </p>
           <ol class="space-y-3">
             @for (item of applicationStatements; track item; let i = $index) {
             <li class="flex gap-3 text-sm text-foreground/75 leading-relaxed">
@@ -236,7 +291,8 @@
 
           <label class="mt-6 flex items-start gap-3 rounded-2xl border border-border p-4 cursor-pointer">
             <input type="checkbox" [formControl]="form.controls.applicationAccepted" class="mt-1 accent-[#0B6FA4]" />
-            <span class="text-sm text-foreground/80">Saya telah membaca dan menyetujui pernyataan pengajuan asuransi di atas.</span>
+            <span class="text-sm text-foreground/80">Saya telah membaca dan menyetujui pernyataan pengajuan asuransi di
+              atas.</span>
           </label>
         </div>
 
@@ -246,44 +302,49 @@
             <p class="text-sm font-semibold text-foreground">Yang sudah dibaca pada tahap sebelumnya:</p>
             <ul class="mt-3 space-y-2">
               @for (item of exclusions; track item) {
-              <li class="flex items-start gap-2 text-xs text-muted-foreground leading-relaxed"><span class="material-symbols-outlined text-secondary text-sm mt-0.5">check</span>{{ item }}</li>
+              <li class="flex items-start gap-2 text-xs text-muted-foreground leading-relaxed"><span
+                  class="material-symbols-outlined text-secondary text-sm mt-0.5">check</span>{{ item }}</li>
               }
             </ul>
           </div>
           <label class="mt-5 flex items-start gap-3 rounded-2xl border border-border p-4 cursor-pointer">
             <input type="checkbox" [formControl]="form.controls.termsAccepted" class="mt-1 accent-[#0B6FA4]" />
-            <span class="text-sm text-foreground/80">Saya telah membaca ringkasan manfaat, pengecualian dan ketentuan pengajuan, serta memahami bahwa polis final menjadi acuan pertanggungan.</span>
+            <span class="text-sm text-foreground/80">Saya telah membaca ringkasan manfaat, pengecualian dan ketentuan
+              pengajuan, serta memahami bahwa polis final menjadi acuan pertanggungan.</span>
           </label>
         </div>
 
         @if (!paymentReady()) {
         <div class="flex justify-between gap-3">
-          <button type="button" (click)="back()" class="border border-border bg-white text-foreground font-bold px-6 py-3 rounded-2xl">Kembali</button>
-          <button type="button" (click)="preparePayment()" [disabled]="processing() || form.controls.applicationAccepted.invalid || form.controls.termsAccepted.invalid"
+          <button type="button" (click)="back()"
+            class="border border-border bg-white text-foreground font-bold px-6 py-3 rounded-2xl">Kembali</button>
+          <button type="button" (click)="preparePayment()"
+            [disabled]="processing() || form.controls.applicationAccepted.invalid || form.controls.termsAccepted.invalid"
             class="bg-primary text-white font-bold px-7 py-3.5 rounded-2xl disabled:opacity-40 inline-flex items-center gap-2">
             @if (processing()) { <span class="material-symbols-outlined animate-spin">progress_activity</span> }
-            Buat Pembayaran Sandbox
+            Buat Demo Pembayaran
           </button>
         </div>
         } @else {
         <div class="bg-white border-2 border-secondary/30 rounded-3xl p-6 lg:p-8 shadow-sm">
           <div class="flex items-start justify-between gap-4">
             <div>
-              <span class="inline-flex text-xs font-black px-3 py-1.5 rounded-full bg-accent/40 text-foreground">MODE DEMO SANDBOX</span>
+              <span class="inline-flex text-xs font-black px-3 py-1.5 rounded-full bg-accent/40 text-foreground">MODE
+                DEMO</span>
               <h3 class="font-display text-2xl font-black text-foreground mt-3">Simulasi Pembayaran</h3>
-              <p class="text-sm text-muted-foreground mt-1">Tidak ada uang yang dipotong. Pilih metode lalu tentukan hasil transaksi untuk demonstrasi.</p>
+              <p class="text-sm text-muted-foreground mt-1">Tidak ada uang yang dipotong. Pilih metode lalu tentukan
+                hasil transaksi untuk demonstrasi.</p>
             </div>
             <span class="material-symbols-outlined text-secondary text-3xl">payments</span>
           </div>
 
           <div class="grid sm:grid-cols-3 gap-3 mt-6">
             @for (method of [
-              { value: 'demo_qris', label: 'QRIS', icon: 'qr_code_2' },
-              { value: 'demo_bank_transfer', label: 'Virtual Account', icon: 'account_balance' },
-              { value: 'demo_credit_card', label: 'Kartu Kredit', icon: 'credit_card' }
+            { value: 'demo_qris', label: 'QRIS', icon: 'qr_code_2' },
+            { value: 'demo_bank_transfer', label: 'Virtual Account', icon: 'account_balance' },
+            { value: 'demo_credit_card', label: 'Kartu Kredit', icon: 'credit_card' }
             ]; track method.value) {
-            <button type="button" (click)="paymentMethod.set(method.value)"
-              class="rounded-2xl border-2 p-4 text-left"
+            <button type="button" (click)="paymentMethod.set(method.value)" class="rounded-2xl border-2 p-4 text-left"
               [ngClass]="paymentMethod() === method.value ? 'border-secondary bg-secondary/5' : 'border-border'">
               <span class="material-symbols-outlined text-secondary">{{ method.icon }}</span>
               <p class="text-sm font-bold text-foreground mt-2">{{ method.label }}</p>
@@ -292,9 +353,14 @@
           </div>
 
           <div class="mt-6 grid sm:grid-cols-3 gap-3">
-            <button type="button" (click)="simulate('paid')" [disabled]="processing()" class="bg-green-600 text-white font-bold py-3 rounded-xl disabled:opacity-50">Simulasikan Berhasil</button>
-            <button type="button" (click)="simulate('pending')" [disabled]="processing()" class="bg-accent text-foreground font-bold py-3 rounded-xl disabled:opacity-50">Simulasikan Pending</button>
-            <button type="button" (click)="simulate('failed')" [disabled]="processing()" class="bg-primary text-white font-bold py-3 rounded-xl disabled:opacity-50">Simulasikan Gagal</button>
+            <button type="button" (click)="simulate('paid')" [disabled]="processing()"
+              class="bg-green-600 text-white font-bold py-3 rounded-xl disabled:opacity-50">Simulasikan
+              Berhasil</button>
+            <button type="button" (click)="simulate('pending')" [disabled]="processing()"
+              class="bg-accent text-foreground font-bold py-3 rounded-xl disabled:opacity-50">Simulasikan
+              Pending</button>
+            <button type="button" (click)="simulate('failed')" [disabled]="processing()"
+              class="bg-primary text-white font-bold py-3 rounded-xl disabled:opacity-50">Simulasikan Gagal</button>
           </div>
         </div>
         }
@@ -306,15 +372,19 @@
           <h3 class="font-bold text-foreground mt-4">{{ p.name }} {{ p.variant }}</h3>
           @if (selectedPlan(); as plan) {
           <div class="mt-4 border-t border-border pt-4 space-y-3 text-sm">
-            <div class="flex justify-between gap-3"><span class="text-muted-foreground">Plan</span><span class="font-bold">{{ plan.name }}</span></div>
-            <div class="flex justify-between gap-3"><span class="text-muted-foreground">Premi</span><span class="font-bold">{{ plan.price }}</span></div>
-            <div class="flex justify-between gap-3"><span class="text-muted-foreground">Biaya platform</span><span class="font-bold text-green-700">Rp 0</span></div>
+            <div class="flex justify-between gap-3"><span class="text-muted-foreground">Plan</span><span
+                class="font-bold">{{ plan.name }}</span></div>
+            <div class="flex justify-between gap-3"><span class="text-muted-foreground">Premi</span><span
+                class="font-bold">{{ plan.price }}</span></div>
+            <div class="flex justify-between gap-3"><span class="text-muted-foreground">Biaya platform</span><span
+                class="font-bold text-green-700">Rp 0</span></div>
           </div>
           <div class="mt-4 border-t border-border pt-4 flex items-end justify-between gap-4">
-            <span class="font-bold text-foreground">Total demo</span><span class="font-display text-2xl font-black text-primary">{{ plan.price }}</span>
+            <span class="font-bold text-foreground">Total demo</span><span
+              class="font-display text-2xl font-black text-primary">{{ plan.price }}</span>
           </div>
           }
-          <p class="text-xs text-muted-foreground mt-5 leading-relaxed">Transaksi ini menggunakan mode sandbox/demo dan tidak memproses uang asli.</p>
+          <p class="text-xs text-muted-foreground mt-5 leading-relaxed">Transaksi ini menggunakan mode demo</p>
         </div>
       </aside>
     </div>
@@ -323,10 +393,12 @@
     @if (step() === 4) {
     <div class="max-w-4xl mx-auto space-y-6">
       <div class="bg-white border border-green-200 rounded-3xl p-7 lg:p-9 shadow-sm text-center">
-        <div class="w-16 h-16 rounded-full bg-green-100 text-green-700 flex items-center justify-center mx-auto"><span class="material-symbols-outlined text-4xl">verified</span></div>
+        <div class="w-16 h-16 rounded-full bg-green-100 text-green-700 flex items-center justify-center mx-auto"><span
+            class="material-symbols-outlined text-4xl">verified</span></div>
         <p class="text-xs font-black uppercase tracking-[0.18em] text-green-700 mt-5">Pembayaran Berhasil</p>
         <h2 class="font-display text-3xl font-black text-foreground mt-2">Polis Demo Telah Diterbitkan</h2>
-        <p class="text-sm text-muted-foreground mt-3">Pembayaran berhasil disimulasikan pada sandbox. Tidak ada uang asli yang diproses.</p>
+        <p class="text-sm text-muted-foreground mt-3">Pembayaran berhasil disimulasikan. Tidak ada uang
+          asli yang diproses.</p>
       </div>
 
       @if (order(); as o) {
@@ -334,34 +406,50 @@
         <div class="bg-white border border-border rounded-3xl p-6 shadow-sm">
           <h3 class="font-bold text-foreground">Ringkasan Polis</h3>
           <div class="mt-5 space-y-3 text-sm">
-            <div class="flex justify-between gap-4"><span class="text-muted-foreground">Order ID</span><span class="font-mono text-xs text-foreground text-right">{{ o.orderId }}</span></div>
-            <div class="flex justify-between gap-4"><span class="text-muted-foreground">Produk</span><span class="font-bold text-foreground text-right">{{ o.productName }}</span></div>
-            <div class="flex justify-between gap-4"><span class="text-muted-foreground">Plan</span><span class="font-bold text-foreground">{{ o.planName }}</span></div>
-            <div class="flex justify-between gap-4"><span class="text-muted-foreground">Premi</span><span class="font-bold text-primary">{{ formatAmount(o.amount) }}</span></div>
-            <div class="flex justify-between gap-4"><span class="text-muted-foreground">Mulai perlindungan</span><span class="font-bold text-foreground">{{ formatDate(o.coverageStartDate) }}</span></div>
-            <div class="flex justify-between gap-4"><span class="text-muted-foreground">No. Polis</span><span class="font-mono text-xs text-foreground">{{ o.policyId || 'Diterbitkan' }}</span></div>
+            <div class="flex justify-between gap-4"><span class="text-muted-foreground">Order ID</span><span
+                class="font-mono text-xs text-foreground text-right">{{ o.orderId }}</span></div>
+            <div class="flex justify-between gap-4"><span class="text-muted-foreground">Produk</span><span
+                class="font-bold text-foreground text-right">{{ o.productName }}</span></div>
+            <div class="flex justify-between gap-4"><span class="text-muted-foreground">Plan</span><span
+                class="font-bold text-foreground">{{ o.planName }}</span></div>
+            <div class="flex justify-between gap-4"><span class="text-muted-foreground">Premi</span><span
+                class="font-bold text-primary">{{ formatAmount(o.amount) }}</span></div>
+            <div class="flex justify-between gap-4"><span class="text-muted-foreground">Mulai perlindungan</span><span
+                class="font-bold text-foreground">{{ formatDate(o.coverageStartDate) }}</span></div>
+            <div class="flex justify-between gap-4"><span class="text-muted-foreground">No. Polis</span><span
+                class="font-mono text-xs text-foreground">{{ o.policyId || 'Diterbitkan' }}</span></div>
           </div>
         </div>
 
         <div class="bg-white border border-border rounded-3xl p-6 shadow-sm">
           <h3 class="font-bold text-foreground">Persetujuan Tercatat</h3>
           <div class="mt-5 space-y-3">
-            <div class="flex items-start gap-2 text-sm text-foreground/80"><span class="material-symbols-outlined text-green-700 text-base mt-0.5">check_circle</span>Pernyataan kesehatan disetujui.</div>
-            <div class="flex items-start gap-2 text-sm text-foreground/80"><span class="material-symbols-outlined text-green-700 text-base mt-0.5">check_circle</span>Pengecualian dan manfaat telah dibaca.</div>
-            <div class="flex items-start gap-2 text-sm text-foreground/80"><span class="material-symbols-outlined text-green-700 text-base mt-0.5">check_circle</span>Pernyataan pengajuan asuransi disetujui.</div>
-            <div class="flex items-start gap-2 text-sm text-foreground/80"><span class="material-symbols-outlined text-green-700 text-base mt-0.5">check_circle</span>Versi persetujuan: {{ o.agreementVersion }}</div>
+            <div class="flex items-start gap-2 text-sm text-foreground/80"><span
+                class="material-symbols-outlined text-green-700 text-base mt-0.5">check_circle</span>Pernyataan
+              kesehatan disetujui.</div>
+            <div class="flex items-start gap-2 text-sm text-foreground/80"><span
+                class="material-symbols-outlined text-green-700 text-base mt-0.5">check_circle</span>Pengecualian dan
+              manfaat telah dibaca.</div>
+            <div class="flex items-start gap-2 text-sm text-foreground/80"><span
+                class="material-symbols-outlined text-green-700 text-base mt-0.5">check_circle</span>Pernyataan
+              pengajuan asuransi disetujui.</div>
+            <div class="flex items-start gap-2 text-sm text-foreground/80"><span
+                class="material-symbols-outlined text-green-700 text-base mt-0.5">check_circle</span>Versi persetujuan:
+              {{ o.agreementVersion }}</div>
           </div>
         </div>
       </div>
       }
 
       <div class="bg-accent/20 border border-accent/40 rounded-2xl p-5 text-sm text-foreground/80">
-        <strong>Catatan demo:</strong> informasi ini merupakan ringkasan alur pengajuan. Untuk implementasi produksi, dokumen polis final dan wording legal harus menggunakan dokumen resmi yang telah disetujui perusahaan.
+        <strong>Catatan demo:</strong> informasi ini merupakan ringkasan alur pengajuan. Untuk implementasi produksi,
+        dokumen polis final dan wording legal harus menggunakan dokumen resmi yang telah disetujui perusahaan.
       </div>
 
       <div class="flex flex-wrap justify-center gap-3">
         <a routerLink="/akun/polis" class="bg-secondary text-white font-bold px-6 py-3 rounded-xl">Lihat Polis Saya</a>
-        <a routerLink="/produk" class="bg-white border border-border text-foreground font-bold px-6 py-3 rounded-xl">Kembali ke Produk</a>
+        <a routerLink="/produk"
+          class="bg-white border border-border text-foreground font-bold px-6 py-3 rounded-xl">Kembali ke Produk</a>
       </div>
     </div>
     }

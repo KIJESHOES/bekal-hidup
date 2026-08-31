@@ -43,7 +43,7 @@ export class HomeComponent {
     { num: '01', title: 'Pilih Produk', desc: 'Pilih Bekal Proteksi dan plan yang akan diajukan.', color: 'bg-sky' },
     { num: '02', title: 'Lengkapi Profil', desc: 'Isi data nasabah dan minimal satu ahli waris pada akun Anda.', color: 'bg-accent' },
     { num: '03', title: 'Baca & Setujui', desc: 'Tinjau pernyataan kesehatan, manfaat, pengecualian, dan persetujuan pengajuan.', color: 'bg-primary' },
-    { num: '04', title: 'Pembayaran', desc: 'Lanjutkan ke pembayaran sandbox. Polis diterbitkan setelah status berhasil.', color: 'bg-secondary' },
+    { num: '04', title: 'Pembayaran', desc: 'Lanjutkan ke pembayaran. Polis diterbitkan setelah status berhasil.', color: 'bg-secondary' },
   ];
 
 

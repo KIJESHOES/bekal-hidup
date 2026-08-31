@@ -320,12 +320,3 @@ MIDTRANS_IS_PRODUCTION=false
 MIDTRANS_SERVER_KEY=SB-Mid-server-xxxxxxxxxxxxxxxx
 MIDTRANS_CLIENT_KEY=SB-Mid-client-xxxxxxxxxxxxxxxx
 ```
-
-## Desain UI
-
-- Tidak menggunakan background hitam.
-- Brand utama tetap merah dan biru Panin Dai-ichi Life.
-- Kuning/gold `#FFD100` dikembalikan sebagai accent.
-- Proteksi Perjalanan Sehat kembali menggunakan identitas kuning/gold seperti desain awal.
-- Logo navbar, footer, admin login, dan sidebar menggunakan logo Panin Dai-ichi Life dari `public/assets/images/logo.jpg`.
-- Kalkulator premi di hero homepage dihapus.

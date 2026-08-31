@@ -188,7 +188,7 @@ export class CheckoutComponent {
           }
 
           if (!response.snapToken || !response.clientKey || !response.snapJsUrl) {
-            this.error.set('Konfigurasi Midtrans Sandbox belum lengkap.');
+            this.error.set('Konfigurasi belum lengkap.');
             return;
           }
 
@@ -206,7 +206,7 @@ export class CheckoutComponent {
               response.redirectUrl
             );
           } catch {
-            this.error.set('Halaman pembayaran Midtrans Sandbox tidak dapat dibuka.');
+            this.error.set('Halaman pembayaran tidak dapat dibuka.');
           }
         },
         error: (err) => {

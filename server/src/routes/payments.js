@@ -387,7 +387,7 @@ router.post('/create', requireAuth, requireRole('customer'), async (req, res, ne
       await order.save();
       console.error('Midtrans create transaction error:', midtransError.message);
       return res.status(502).json({
-        message: 'Gagal membuat transaksi Midtrans Sandbox. Periksa Server Key/Client Key dan koneksi internet.',
+        message: 'Gagal membuat transaksi.',
       });
     }
   } catch (error) {
@@ -396,7 +396,7 @@ router.post('/create', requireAuth, requireRole('customer'), async (req, res, ne
 });
 
 router.post('/:orderId/demo-status', requireAuth, requireRole('customer'), async (req, res, next) => {
-  if (!isDemoMode()) return res.status(404).json({ message: 'Mode demo sandbox tidak aktif.' });
+  if (!isDemoMode()) return res.status(404).json({ message: 'Mode demo tidak aktif.' });
   try {
     const order = await PaymentOrder.findOne({ where: { order_id: req.params.orderId } });
     if (!order) return res.status(404).json({ message: 'Order pembayaran tidak ditemukan.' });
